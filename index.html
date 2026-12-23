@@ -1,0 +1,149 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VERDICT • DGEMC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#00191c;color:#ffefd6;font:clamp(16px,1.32vw,24px)/1.45 system-ui;--o:#ff863b;--b:#345055}body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#00191ce8,#00191cf8),url(statue.png) center/cover}body.home:before{background:linear-gradient(90deg,#00191caa,transparent 62%),url(statue.png) center/cover}
+main{padding:2.7vh 4vw}header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:.55em}header{justify-content:space-between;margin-bottom:3vh}small,label,.tag,header{font: bold .78em/1.5 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#fdaf67}.logo{color:ivory;letter-spacing:.2em}.logo:before{content:'▟ ▙';color:var(--o);margin-right:1em}button,select,input,textarea,a{color:inherit;font:inherit;background:#07282c;padding:.58em .9em;border:1px solid var(--b);border-radius:3px}select,button,a{font-size:.87em;cursor:pointer;text-decoration:none}button:hover,a:hover,select:hover{border-color:var(--o)}button:disabled{opacity:.45;cursor:default}.on{background:var(--o);color:#111c1a;border-color:var(--o);font-weight:700}h1,h2,h3,p{margin:.45em 0}h1,h2{font:normal clamp(34px,3.7vw,72px)/1.05 Georgia;letter-spacing:-.035em}h1{font-size:9vw;margin:.15em 0}h3{font-size:1.25em}.hero{padding-top:18vh;width:45%}.hero p{font:normal 2vw/1.25 Georgia;margin:1em 0 1.5em}.hero button{margin-bottom:.6em}nav{margin:1em 0}article,details,form{background:#06262be8;border:1px solid var(--b);padding:1em;overflow-wrap:anywhere}article{border-top:3px solid #e67837;animation:appear .38s ease-out both}summary{cursor:pointer;color:#fabc81}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em;margin:1em 0}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{font-size:.94em}.dim{color:#a5c2c2;font-size:.87em}b{color:#ffb071}.bar{height:5px;background:#284748;margin:.8em 0}.bar div{height:100%;background:var(--o)}.icons{display:grid;grid-template-columns:repeat(3,1fr);margin:.8em 0;gap:.35em}.icons>div{padding:.55em .1em;text-align:center;background:#00191c90;font-size:.92em}.icons svg{display:block;width:1.6em;height:1.6em;stroke:currentColor;fill:none;stroke-width:1.8;margin:auto auto .35em}.lit{color:#ffad65}.off{color:#749392}textarea,input{width:100%;margin:.35em 0 .9em}textarea{height:9em}form{max-width:750px;margin:auto}#msg{position:fixed;bottom:2vh;left:4vw;background:#ffb06d;color:#112627;padding:1em;z-index:4}#msg:empty{display:none}.control{border-bottom:1px solid var(--b);padding-bottom:.7em;margin-bottom:1em}dialog{background:#031c21;color:inherit;width:min(850px,94vw);border:1px solid var(--o)}dialog::backdrop{background:#001316db}dialog article{border:0}.compact{font-size:.88em}#mark{position:fixed;right:2vw;bottom:2vh;font:bold 12px monospace;background:#00191c;color:#ffc797;padding:6px} @keyframes appear{from{opacity:0;transform:translateY(8px)}} @media(max-width:800px){.grid{grid-template-columns:1fr}.hero{width:100%;padding-top:37vh;text-shadow:1px 2px 8px black}.hero p{font-size:24px}h1{font-size:15vw}body.home:before{background:linear-gradient(transparent 24%,#00191c 62%),url(statue.png) 80% top/auto 58% no-repeat}header{background:#00191cbd}.two{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){article{animation:none}}
+
+.home header>span:last-child{background:#00191cec;padding:.2em .65em}
+@media(min-width:801px){
+body:not(.home) main{padding:1.7vh 3.7vw}
+body:not(.home) header{margin-bottom:1vh}
+body:not(.home) nav{margin:.55em 0}
+body:not(.home) h2{margin:.17em 0;font-size:4.7vh}
+.bar{margin:.5em 0}
+.board{gap:1.3vh;margin:1.2vh 0}
+.board article{padding:1.2vh 1.2vw;position:relative}
+.board article>button{position:absolute;top:1.4vh;right:1vw;font-size:.78em;padding:.45em .7em}
+.board h3{margin:.15em 0;max-width:72%}
+.board article>small:last-of-type:not(:first-child){display:none}
+.board .icons{margin:.4em 0 0}
+.board .icons>div{padding:.35em .1em}
+.board .icons svg{margin-bottom:.17em}
+.board.compact{grid-template-columns:repeat(4,minmax(0,1fr));font-size:min(1.15vw,2vh)}
+.board.compact article{padding:.6vh .7vw}
+.board.compact article>button{top:.5em;right:.4em;font-size:.7em}
+.board.compact .icons svg{height:1.15em}
+.board.compact .icons>div{padding:.1em}
+.board.compact .icons{margin:.1em 0}
+}
+</style><main id="app"></main><dialog id="pop"></dialog><aside id="msg"></aside><div id="mark"></div>
+<script>
+const $=id=>document.getElementById(id), demo=location.protocol==='file:'||location.hash==='#demo',token=location.hash.slice(1)
+let cases=/*CASE*/null,S,r,G,p,admin,screenMode,busy=false,last='',timer
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const btn=(label,act,on=false)=>'<button type="button" data-act="'+esc(act)+'" class="'+(on?'on':'')+'">'+esc(label)+'</button>'
+const select=(id,list,v)=>'<select aria-label="'+id+'" id="'+id+'">'+list.map(([k,t])=>'<option value="'+esc(k)+'" '+(k==v?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>'
+const choices=a=>a.map(x=>[x,x]),orient=['Réinsertion','Sanction','Équilibre']
+const msg=t=>{$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',5500)}
+const money=x=>Number(x).toLocaleString('fr-FR')+' €'
+const icons=['<circle cx="12" cy="12" r="10"/><path d="M16 7C7 2 6 22 16 17M6 10h8M6 14h7"/>','<rect x="3" y="3" width="18" height="18"/><path d="M8 3v18M12 3v18M16 3v18"/>','<path d="M12 2 22 12 12 22 2 12Z M7 12h2m2 0h2m2 0h2"/>']
+function penalties(x){return '<div class="icons">'+[x.euro?money(x.euro):'',x.prison?x.prison+' mois':'',x.autre].map((v,i)=>'<div class="'+(v?'lit':'off')+'"><svg viewBox="0 0 24 24">'+icons[i]+'</svg>'+esc(['Amende','Prison','Autre'][i])+'<br><strong>'+esc(v||'—')+'</strong></div>').join('')+'</div>'}
+function card(g,full=false,privateView=false){
+ const x=g.results[p],visible=r.reveal||privateView
+ return '<article><small>Juge '+String(g.id+1).padStart(2,'0')+(visible?' / '+esc(g.orientation):'')+'</small><h3>'+esc(visible?g.name:'Cabinet '+(g.id+1))+'</h3>'+(!visible||!x?'<p class="dim">'+(x||g.done?'▪ Décision sous scellés':'En attente')+'</p>':(p==='A'?'<h2 style="font-size:1.55em;color:#ffab62">'+esc(x.verdict)+'</h2>':penalties(x))+'<small>'+esc(x.piece)+'</small>'+(full?'<p>'+esc(x.motifs)+'</p><hr><small>Consignes du groupe</small><p>'+esc(g.instructions)+'</p><p class="dim">'+esc(x.model)+' · '+(x.ms/1000).toFixed(1)+' s · '+esc(x.tokens??'—')+' tokens</p>':btn('Motifs ↗','read:'+g.id)))+'</article>'
+}
+function dossier(k){return '<h2>'+(k==='A'?'Les deux sacs du quai':'La peine en débat')+'</h2><div class="grid two compact">'+Object.entries(cases[k]).map(([title,t])=>'<article><small>'+esc(title)+'</small><p>'+esc(t)+'</p></article>').join('')+'</div>'}
+function audience(){
+ let n=G.filter(g=>g.done||g.results[p]).length
+ let h='<small>Affaire 01 &nbsp; / &nbsp; Les deux sacs du quai</small><h2>'+(r.reveal?(p==='A'?'Les verdicts':'Les peines proposées'):'Le délibéré')+'</h2><div class="row"><span>'+n+' / '+G.length+' décisions déposées</span></div><div class="bar"><div style="width:'+100*n/G.length+'%"></div></div>'
+ if(!r.reveal)return h+'<div class="grid">'+G.map(g=>card(g)).join('')+'</div>'
+ let list=G,filters=['Tous',...orient,...(p==='A'?['Relaxe','Culpabilité']:['Amende','Prison','Autre'])]
+ h+='<nav>'+(screenMode?'<b>'+esc(r.view)+'</b>':['Assemblée','Critère','Binôme'].map(v=>btn(v,'view:'+v,v===r.view)).join(''))
+ if(r.view==='Critère'){
+ h+=screenMode?esc(r.filter):select('critere',choices(filters),r.filter)
+ list=G.filter(g=>{const x=g.results[p]||{};return r.filter==='Tous'||r.filter===g.orientation||r.filter===x.verdict||x[({Amende:'euro',Prison:'prison',Autre:'autre'})[r.filter]]})
+ }
+ if(r.view==='Binôme'){
+ if(!screenMode)h+=r.pair.map((v,i)=>select('juge'+i,G.map(g=>[g.id,g.name]),v)).join(' vs ')
+ list=r.pair.map(i=>G[i])
+ }
+ h+='</nav>'
+ if(!list.length)return h+'Aucun juge pour ce critère.'
+ const vals=list.map(g=>g.results[p]).filter(Boolean)
+ const count=k=>vals.filter(x=>x[k]).length
+ h+='<div class="dim">'+(p==='A'?['Relaxe','Culpabilité'].map(v=>v+' · '+vals.filter(x=>x.verdict===v).length).join('　 /　 '):'Amende · '+count('euro')+'　 /　 Prison · '+count('prison')+'　 /　 Autre · '+count('autre')+'　 •　 Propositions fictives à vérifier')+'</div>'
+ return h+'<div class="grid '+(r.view==='Binôme'?'two pair':r.view==='Assemblée'?(list.length>6?'board compact':'board'):'')+'">'+list.map(g=>card(g,r.view!=='Assemblée')).join('')+'</div>'
+}
+function manage(){
+ return '<div class="control"><nav>'+btn('Écran de projection ↗','screen')+btn('Accès des groupes','links')+btn('Examiner les dépôts','review')+btn('Exporter','export')+btn('Nouvelle classe','reset')+'</nav><nav>'+btn('A · Culpabilité','phase:A',p==='A')+btn('B · Peine','phase:B',p==='B')+(!r.reveal?btn(r.open?'Fermer les dépôts':'Ouvrir les dépôts','toggle',r.open)+btn('Révéler','show',true):'Décisions révélées')+'</nav><span class="dim">'+(S.live?esc(S.model)+' · '+S.calls+' / '+S.limit+' appels':'API désactivée • configurer la clé sur le serveur')+'</span></div>'
+}
+function group(){
+ let g=G[0]
+ return '<h2>Cabinet '+(g.id+1)+' · '+(p==='A'?'Culpabilité':'Peine')+'</h2><details><summary>Consulter les pièces et les règles</summary>'+dossier('A')+(p==='B'?dossier('B'):'')+'</details>'+(g.results[p]?card(g,true,true):'<form id="judge"><small>Votre agent • données fictives exclusivement</small><p>Définissez votre juge. Son profil sera conservé pour les deux phases.</p><label>Nom fictif du juge<input id="name" maxlength="25" required value="'+esc(g.name)+'"></label><label>Orientation pénale '+select('orientation',choices(orient),g.orientation)+'</label><p class="dim">La priorité pénale intervient en B. Évitez toute indication sur la peine dans vos règles de preuve.</p><label>Règles de lecture<textarea required id="rules" maxlength="1600" placeholder="Comment confronter la vidéo et le témoignage ? Quelle objection examiner ?">'+esc(g.instructions)+'</textarea></label><button class="on" '+(!r.open||!S.live||busy?'disabled':'')+'>'+(busy?'Délibération en cours…':!S.live?'API indisponible':r.open?'Interroger Mistral et déposer':'Dépôts fermés')+'</button></form>')
+}
+function render(){
+ r=S.r;p=S.phase;G=S.groups;admin=S.role==='admin';screenMode=S.role==='screen'
+ const home=r.page==='Accueil'&&(demo||screenMode)
+ document.body.classList.toggle('home',home)
+ $('mark').textContent=demo?'DÉMO • DONNÉES SIMULÉES':''
+ let h='<header><span class="logo">VERDICT　 /　 DGEMC</span><span>'+(demo?'SIMULATION':admin?'RÉGIE PRIVÉE':screenMode?'AUDIENCE':'CABINET')+'　 •　 '+p+'　'+btn('⛶','full')+'</span></header>'
+ if(S.role==='group'){
+ const prev=$('judge')?[$('name').value,$('orientation').value,$('rules').value]:null
+ $('app').innerHTML=h+group()
+ if($('judge')){if(prev&&!G[0].locked){$('name').value=prev[0];$('orientation').value=prev[1];$('rules').value=prev[2]}if(G[0].locked)for(let k of ['name','orientation','rules'])$(k).disabled=true}
+ return
+ }
+ if(admin)h+=manage()
+ if(!screenMode&&!home)h+='<nav>'+btn('Accueil','page:Accueil',r.page==='Accueil')+btn('Les pièces','page:Dossier',r.page==='Dossier')+(p==='B'?btn('Situation personnelle','page:B'):'')+btn('Audience','page:Audience',r.page==='Audience')+(demo?btn('A · Verdicts','phase:A',p==='A')+btn('B · Peines','phase:B',p==='B')+btn(r.reveal?'Remettre sous scellés':'Révéler','show'):'')+'</nav>'
+ $('app').innerHTML=h+(home?'<section class="hero"><small>01　 /　 Les deux sacs du quai</small><h1>Verdict</h1><p>Une machine peut-elle rendre<br>une justice plus impartiale ?</p>'+(demo?btn('Ouvrir l’audience →','page:Audience',true)+' '+btn('Découvrir l’affaire','page:Dossier'):'')+'</section>':r.page==='Accueil'?'<h2>Ouverture de l’audience</h2><p>La projection affiche la couverture.</p>':r.page==='Dossier'?dossier(r.slide?'B':'A'):audience())
+}
+function modal(h){$('pop').innerHTML=btn('Fermer ×','close')+h;$('pop').showModal()}
+function sample(){
+ let names=['Solon','Athéna','Thémis','Portalis','Alétheia','Minerve']
+ let rules=['Examiner les indices matériels avant les témoignages.','Rechercher une explication alternative à chaque indice.','Comparer la vidéo et les horaires des messages.','Contrôler la fiabilité de chaque témoin.','Insister sur les faits qui contredisent la première impression.','Justifier chaque inférence par deux indices.']
+ let a=['Le regard sur le ruban et la connaissance préalable du contenu renforcent l’hypothèse d’une prise consciente. La ressemblance des sacs demeure une objection.','Le ruban pouvait passer inaperçu. Le bruit ambiant rend incertaine la perception de l’avertissement.','Le départ avec le sac distinctif et la vérification de la poignée suggèrent une reconnaissance. La restitution ne tranche pas à elle seule la question.','La participante hésite sur le mouvement de tête. Même établi, ce mouvement ne prouverait pas qu’Alex a entendu le cri.','L’absence de preuve de lecture empêche de transformer le délai de réponse en preuve de dissimulation.','Le ruban et la présentation antérieure de l’appareil sont retenus ensemble. Le retour du sac est compatible avec un changement d’avis.']
+ let b=['Une amende limitée tient compte des charges et de la poursuite de la formation. La restitution réduit les conséquences matérielles.','Une mesure de réparation est à examiner avec le professeur. La perte de confiance mérite une réponse malgré la restitution.','Le montant souligne le caractère volontaire du geste tout en tenant compte des dépenses fixes.','La priorité est de préserver le parcours professionnel. Le montant retenu reste à discuter au regard du revenu disponible.','Une peine avec sursis est proposée. Les conditions du sursis et la proportionnalité de cette proposition sévère doivent être contrôlées.','La reconnaissance des faits et le retour du matériel conduisent à modérer la sanction.']
+ let base={model:'Exemple fictif',ms:3200}
+ return {role:'demo',phase:'B',r:{page:'Accueil',view:'Assemblée',reveal:true,filter:'Réinsertion',pair:[0,1]},groups:names.map((name,id)=>({name,id,orientation:orient[[0,0,1,0,1,2][id]],instructions:rules[id],results:{A:{...base,motifs:a[id],verdict:[1,3,4].includes(id)?'Relaxe':'Culpabilité',piece:['A2','A3','A2','A3','A4','A6'][id]},B:{...base,motifs:b[id],piece:['B1','B3','B1','B2','B2','B3'][id],euro:[300,0,750,200,0,450][id],prison:id===4?2:0,autre:id===1?'Réparation':''}}}))}
+}
+let seq=0
+async function send(b={}){
+ if(demo){
+ if(b.action==='phase'){S.phase=b.phase;r.filter='Réinsertion';r.slide=0;r.page='Audience'}
+ if(b.action==='show'){r.reveal=!r.reveal;r.page='Audience'}
+ if(b.action==='page')Object.assign(r,{page:b.page,slide:b.slide})
+ if(b.action==='compare')Object.assign(r,b)
+ render();return
+ }
+ let current=++seq
+ try{
+ const res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Session':token},body:JSON.stringify(b)})
+ const data=await res.json()
+ if(data.error)throw Error(data.error)
+ const stamp=JSON.stringify(data)
+ if(current===seq&&(stamp!==last||b.action)){S=data;cases=S.cases;last=stamp;render();if(screenMode){$('pop').close();scrollTo(0,0)}}
+ }catch(e){msg(e.message);if(!S)$('app').textContent='Accès indisponible. Vérifiez votre lien.'}
+}
+function compare(view=r.view,filter=r.filter,pair=r.pair){send({action:'compare',view,filter,pair})}
+document.onchange=e=>{
+ if(e.target.id==='critere')compare('Critère',e.target.value)
+ if(e.target.id.startsWith('juge')){let pair=[+$('juge0').value,+$('juge1').value];if(pair[0]===pair[1]){pair.reverse();pair[e.target.id==='juge0'?1:0]=r.pair[e.target.id==='juge0'?0:1]}compare('Binôme',r.filter,pair)}
+}
+document.onsubmit=async e=>{
+ e.preventDefault();if(busy||!confirm('Transmettre ces règles à Mistral et déposer la réponse ?'))return
+ const b={action:'judge',name:$('name').value,instructions:$('rules').value,orientation:$('orientation').value}
+ busy=true;render();await send(b);busy=false;render()
+}
+const link=t=>location.origin+location.pathname+'#'+t
+document.onclick=e=>{
+ const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return
+ const [k,v]=a.split(':')
+ if(k==='close')$('pop').close()
+ if(k==='full')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>msg('Utiliser F11'))
+ if(k==='screen')window.open(link(S.project),'_blank','noopener')
+ if(k==='page')send({action:k,page:v==='B'?'Dossier':v,slide:+(v==='B')})
+ if(k==='phase')send({action:k,phase:v})
+ if(k==='view')compare(v)
+ if(k==='toggle'||k==='show'&&(demo||confirm('Avez-vous vérifié les dépôts ? La révélation clôt cette phase.')))send({action:k})
+ if(k==='read')modal(card(G[+v],true))
+ if(k==='review')modal('<h3>Lecture privée</h3>'+G.filter(g=>g.results[p]).map(g=>card(g,true,true)+(r.reveal?'':btn('Écarter et autoriser une reprise','reject:'+g.id))).join(''))
+ if(k==='reject'&&confirm('Effacer ce dépôt ?')){$('pop').close();send({action:k,id:+v})}
+ if(k==='links')modal('<h3>Un lien privé par groupe</h3><p>Distribuez chaque lien séparément. Gardez la régie hors projection.</p>'+G.map(g=>'<label>Cabinet '+(g.id+1)+'<input readonly onclick="this.select()" value="'+esc(link(g.secret))+'"></label>').join(''))
+ if(k==='reset'){let n=Number(prompt('Nombre de groupes (2 à 12). Exportez avant de remplacer la classe.','6'));if(n&&confirm('Effacer les décisions et remplacer tous les liens de groupe et de projection ?'))send({action:k,n})}
+ if(k==='export'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({model:S.model,groups:G.map(({secret,...g})=>g)},null,2)],{type:'application/json'}));a.download='Verdict-classe.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+}
+async function init(){
+ if(demo&&!cases)cases=await(await fetch('/api',{method:'POST',headers:{'X-Demo':'yes'}})).json()
+ if(demo){S=sample();render()}else if(token){await send();setInterval(()=>{if(!busy&&S&&(!S.live||S.role!=='group'||!document.activeElement.matches('textarea,input,select')))send()},1800)}else $('app').innerHTML='<h2>Verdict</h2><p>Utilisez votre lien privé ou découvrez une audience fictive.</p><a href="#demo" onclick="location.hash=\'demo\';location.reload()">Démonstration</a>'
+}
+init()
+</script></html>
