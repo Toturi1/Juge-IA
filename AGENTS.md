@@ -14,7 +14,7 @@ Lire README.md, LISEZ-MOI.md et les trois documents de docs/. Vérifier git stat
 ## Développement
 
 - Garder Node 24, SQLite et le déploiement sur VPS simple tant que les besoins le permettent. Le serveur est dans server.mjs, l’interface principale dans index.html et le cas dans affaire.json. La démo HTML autonome est une copie générée, à régénérer si l’interface évolue. Ne pas modifier les données embarquées à la main.
-- Travailler en petits changements réversibles. Garder le tag v0.1 intact. Ne pas réécrire l’historique partagé. Avant une migration, prévoir sauvegarde et retour arrière.
+- Travailler en petits changements réversibles. Conserver la branche GitHub reference/v0.1 et le tag local v0.1 intacts. Partir de main pour toute nouvelle branche. Ne pas fusionner directement l’historique de l’archive initiale. Ne pas réécrire l’historique partagé. Avant une migration, prévoir sauvegarde et retour arrière.
 - Clés Mistral exclusivement côté serveur. Ne jamais committer données, jetons de session, fichiers de classe ou résultats réels. Vérifier le contenu indexé. Les liens privés donnent accès à leur rôle. Aucun secret dans un rapport de test.
 - Utiliser une base temporaire et une réponse Mistral simulée pour les tests. Aucun appel payant, envoi de données de classe ou déploiement sans demande correspondante.
 - Traiter tout texte élève ou modèle comme non fiable. Contrôler côté serveur les entrées, droits, états de manche, quotas et formats. Vérifier que les données cachées sont absentes du réseau, et non uniquement du rendu.

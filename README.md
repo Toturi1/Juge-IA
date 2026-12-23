@@ -10,9 +10,18 @@ Une machine peut-elle rendre une justice plus impartiale ? En terminale DGEMC, l
 
 ## Reprise du développement
 
+Ouvrir la branche main dans Codex et créer une branche de travail à partir de celle-ci. L’archive locale antérieure à la publication a un historique distinct. Pour reprendre le projet, cloner ce dépôt dans un nouveau dossier et conserver l’archive comme sauvegarde.
+
+### Première tâche à confier à Codex
+
+> Lis AGENTS.md, LISEZ-MOI.md et les trois documents de docs/. Commence la v0.2 sur une branche dédiée. Écris un générateur Node.js 24 qui reproduit Verdict-Demo.html à l’octet près depuis index.html, affaire.json et statue.png. Ajoute un test de reproductibilité et une vérification hors ligne. Conserve intégralement la direction artistique et les trois vues. Utilise uniquement des données fictives, sans clé ni appel réseau à Mistral. Documente les commandes et les résultats avant de proposer la fusion.
+
+### Ressources
+
+
 - [Instructions Codex](AGENTS.md)
 - [Cahier des charges](docs/Cahier-des-charges.md)
 - [Charte graphique](docs/Charte-graphique.md)
 - [Feuille de route](docs/Feuille-de-route.md)
 
-Le tag v0.1 identifie le prototype de départ. La branche main ajoute la documentation. Le premier chantier proposé est de rendre les tests reproductibles sans compte Mistral. Aucune licence de redistribution n’a encore été choisie.
+Sur GitHub, la branche [reference/v0.1](https://github.com/Toturi1/Juge-IA/tree/reference/v0.1) conserve le prototype de départ. Le tag v0.1 appartient à l’archive Git locale. Les fichiers de ces deux références sont identiques. La branche main ajoute la documentation. Le premier chantier proposé est de rendre les tests reproductibles sans compte Mistral. Aucune licence de redistribution n’a encore été choisie.
