@@ -1,0 +1,24 @@
+import { readFileSync, writeFileSync } from 'node:fs'
+
+const fichier = nom => new URL('../' + nom, import.meta.url)
+export const destination = fichier('Verdict-Demo.html')
+
+export function genererDemo() {
+  const page = readFileSync(fichier('index.html'), 'utf8')
+  const dossier = readFileSync(fichier('affaire.json'), 'utf8')
+  const image = readFileSync(fichier('statue.png'), 'base64')
+  const marqueur = '/*CASE*/null'
+
+  if (page.split(marqueur).length !== 2 || !page.includes('url(statue.png)')) {
+    throw new Error('Vérifier les emplacements du dossier et de la statue dans index.html')
+  }
+  const affaire = JSON.parse(dossier)
+  if (!affaire.A || !affaire.B) throw new Error('Dossier incomplet')
+
+  // Conserver le format du JSON et empêcher une pièce de fermer la balise script.
+  return page
+    .replaceAll('url(statue.png)', () => 'url(data:image/png;base64,' + image + ')')
+    .replace(marqueur, () => dossier.replaceAll('<', '\\u003c'))
+}
+
+if (import.meta.main) writeFileSync(destination, genererDemo())

@@ -1,6 +1,6 @@
 # Feuille de route • versions proposées
 
-Seule la référence v0.1 existe. Les autres jalons constituent un ordre de travail proposé. Les dates dépendront de la disponibilité de la classe et des validations du lycée.
+La v0.1 reste la référence graphique. La v0.2 est en cours de validation. Les autres jalons constituent un ordre de travail proposé. Les dates dépendront de la disponibilité de la classe et des validations du lycée.
 
 ## Principe validé pour les activités d’analyse
 
@@ -11,6 +11,8 @@ Une question par cabinet, trois indicateurs au maximum, 5 à 10 minutes et deux 
 Démo visuelle à six juges, régie, cabinets, projection, SQLite, requêtes périodiques, appel Mistral configuré, comparaison et export. Le test précédent a utilisé une réponse fournisseur simulée. Déploiement réel et essai payant restent ouverts.
 
 ## v0.2 · Fiabiliser la répétition
+
+Le générateur, les tests locaux, la protection des brouillons pendant la synchronisation et l’accès privé à la régie sont en place sur la branche de travail. Le critère de sortie sur matériel réel reste à vérifier.
 
 1. Ajouter un générateur de démo autonome à partir de l’interface, du dossier et de l’image. Vérifier que le HTML fonctionne hors ligne et ne contient aucune clé.
 2. Reproduire les essais dans le dépôt avec une base temporaire et un fournisseur simulé. Tester les rôles, les erreurs, les doubles clics, les quotas, la fermeture et les réponses tardives.

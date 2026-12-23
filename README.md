@@ -12,9 +12,9 @@ Une machine peut-elle rendre une justice plus impartiale ? En terminale DGEMC, l
 
 Ouvrir la branche main dans Codex et créer une branche de travail à partir de celle-ci. L’archive locale antérieure à la publication a un historique distinct. Pour reprendre le projet, cloner ce dépôt dans un nouveau dossier et conserver l’archive comme sauvegarde.
 
-### Première tâche à confier à Codex
+### Premier lot de la v0.2
 
-> Lis AGENTS.md, LISEZ-MOI.md et les trois documents de docs/. Commence la v0.2 sur une branche dédiée. Écris un générateur Node.js 24 qui reproduit Verdict-Demo.html à l’octet près depuis index.html, affaire.json et statue.png. Ajoute un test de reproductibilité et une vérification hors ligne. Conserve intégralement la direction artistique et les trois vues. Utilise uniquement des données fictives, sans clé ni appel réseau à Mistral. Documente les commandes et les résultats avant de proposer la fusion.
+Le générateur et les contrôles de la démo sont disponibles ci-dessous. Ils fonctionnent sans compte Mistral.
 
 ### Ressources
 
@@ -24,4 +24,22 @@ Ouvrir la branche main dans Codex et créer une branche de travail à partir de 
 - [Charte graphique](docs/Charte-graphique.md)
 - [Feuille de route](docs/Feuille-de-route.md)
 
-Sur GitHub, la branche [reference/v0.1](https://github.com/Toturi1/Juge-IA/tree/reference/v0.1) conserve le prototype de départ. Le tag v0.1 appartient à l’archive Git locale. Les fichiers de ces deux références sont identiques. La branche main ajoute la documentation. Le premier chantier proposé est de rendre les tests reproductibles sans compte Mistral. Aucune licence de redistribution n’a encore été choisie.
+Sur GitHub, la branche [reference/v0.1](https://github.com/Toturi1/Juge-IA/tree/reference/v0.1) conserve le prototype de départ. Le tag v0.1 appartient à l’archive Git locale. Les fichiers de ces deux références sont identiques. La branche main ajoute la documentation. Les essais serveur utilisent un fournisseur simulé. Aucune licence de redistribution n’a encore été choisie.
+
+### Régénérer et contrôler la démo
+
+Depuis la racine du dépôt, avec Node.js 24.2 ou ultérieur de la série 24, lancer `node --test` pour comparer la démo versionnée aux sources sans écrire de fichier. Après une modification volontaire de l’interface, de la statue ou du dossier fictif, lancer `node scripts/generer-demo.mjs` puis `node --test`. Le générateur remplace Verdict-Demo.html. Les fins de ligne LF sont fixées dans Git pour obtenir les mêmes octets sur les deux ordinateurs. Ne jamais inclure de données de classe dans les sources.
+
+Le contrôle navigateur est facultatif et indépendant du serveur. Avec Playwright et Chromium déjà disponibles, lancer `node scripts/verifier-hors-ligne.mjs`. Pour installer ces outils de test uniquement, utiliser `npm install --no-save --package-lock=false playwright@1.62.1` puis `npx playwright install chromium`. La variable CHROMIUM_PATH permet de choisir un Chromium déjà installé.
+
+Le test ouvre une copie isolée hors ligne. Si le navigateur interdit les fichiers locaux, ajouter `--memoire` pour charger cette copie via une requête interceptée par Playwright avec le fragment #demo. Ce mode ne valide pas l’ouverture par double-clic.
+
+Premier contrôle sous Node 24.22.3 et Chromium en mode mémoire, réseau coupé. La génération reproduit les 8 879 465 octets de la v0.1. Les deux dossiers, les scellés, la révélation et les trois comparaisons passent à 1366 × 768 et 390 × 844 sans requête supplémentaire. L’ouverture directe reste à confirmer sur le poste de présentation.
+
+### Répéter une séance technique
+
+Avec Node 24 récent, lancer `node --check server.mjs` puis `node --test`. Les tests démarrent des serveurs locaux sur des ports libres avec des bases jetables. Ils contrôlent notamment les droits, les scellés, les doubles envois, les erreurs, les quotas, la fermeture, les réponses tardives, les anciens liens, la persistance et la sauvegarde.
+
+Avec Playwright et Chromium comme ci-dessus, lancer ensuite `node scripts/verifier-classe.mjs`. Quatre contextes isolés jouent la régie, la projection et deux cabinets, dont un à 390 × 844. Le test vérifie le brouillon, les deux phases, les trois vues, l’export sans jetons et l’expiration des accès. Le serveur de test substitue une fonction locale à la requête fournisseur. Aucun fichier classe.env ni compte Mistral requis.
+
+Ces essais sont passés sous Node 24.22.3. La démo régénérée après les changements de synchronisation correspond aux sources actuelles. Le contrôle hors ligne en mémoire a réussi aux deux formats. Une répétition sur deux appareils physiques avec le vidéoprojecteur du lycée reste nécessaire. Voir [le guide serveur](LISEZ-MOI.md) pour le lien privé et la sauvegarde.
