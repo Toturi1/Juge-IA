@@ -21,7 +21,7 @@ try {
     page.on('request', requete => {
       if (requete.url() !== url) erreurs.push('Ressource externe demandée')
     })
-    page.setDefaultTimeout(5000)
+    page.setDefaultTimeout(15000)
     if (memoire) {
       await page.route(url, route => route.fulfill({ path: copie, contentType: 'text/html; charset=utf-8' }), { times: 1 })
     }

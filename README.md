@@ -24,7 +24,7 @@ Le générateur et les contrôles de la démo sont disponibles ci-dessous. Ils f
 - [Charte graphique](docs/Charte-graphique.md)
 - [Feuille de route](docs/Feuille-de-route.md)
 
-Sur GitHub, la branche [reference/v0.1](https://github.com/Toturi1/Juge-IA/tree/reference/v0.1) conserve le prototype de départ. Le tag v0.1 appartient à l’archive Git locale. Les fichiers de ces deux références sont identiques. La branche main ajoute la documentation. Le prochain chantier concerne les tests serveur avec un fournisseur simulé. Aucune licence de redistribution n’a encore été choisie.
+Sur GitHub, la branche [reference/v0.1](https://github.com/Toturi1/Juge-IA/tree/reference/v0.1) conserve le prototype de départ. Le tag v0.1 appartient à l’archive Git locale. Les fichiers de ces deux références sont identiques. La branche main ajoute la documentation. Les essais serveur utilisent un fournisseur simulé. Aucune licence de redistribution n’a encore été choisie.
 
 ### Régénérer et contrôler la démo
 
@@ -35,3 +35,11 @@ Le contrôle navigateur est facultatif et indépendant du serveur. Avec Playwrig
 Le test ouvre une copie isolée hors ligne. Si le navigateur interdit les fichiers locaux, ajouter `--memoire` pour charger cette copie via une requête interceptée par Playwright avec le fragment #demo. Ce mode ne valide pas l’ouverture par double-clic.
 
 Premier contrôle sous Node 24.22.3 et Chromium en mode mémoire, réseau coupé. La génération reproduit les 8 879 465 octets de la v0.1. Les deux dossiers, les scellés, la révélation et les trois comparaisons passent à 1366 × 768 et 390 × 844 sans requête supplémentaire. L’ouverture directe reste à confirmer sur le poste de présentation.
+
+### Répéter une séance technique
+
+Avec Node 24 récent, lancer `node --check server.mjs` puis `node --test`. Les tests démarrent des serveurs locaux sur des ports libres avec des bases jetables. Ils contrôlent notamment les droits, les scellés, les doubles envois, les erreurs, les quotas, la fermeture, les réponses tardives, les anciens liens, la persistance et la sauvegarde.
+
+Avec Playwright et Chromium comme ci-dessus, lancer ensuite `node scripts/verifier-classe.mjs`. Quatre contextes isolés jouent la régie, la projection et deux cabinets, dont un à 390 × 844. Le test vérifie le brouillon, les deux phases, les trois vues, l’export sans jetons et l’expiration des accès. Le serveur de test substitue une fonction locale à la requête fournisseur. Aucun fichier classe.env ni compte Mistral requis.
+
+Ces essais sont passés sous Node 24.22.3. La démo régénérée après les changements de synchronisation correspond aux sources actuelles. Le contrôle hors ligne en mémoire a réussi aux deux formats. Une répétition sur deux appareils physiques avec le vidéoprojecteur du lycée reste nécessaire. Voir [le guide serveur](LISEZ-MOI.md) pour le lien privé et la sauvegarde.
