@@ -16,6 +16,8 @@ Critère de sortie — deux postes et une projection effectuent les deux phases 
 
 ## v0.3 · Rendre la comparaison juridiquement lisible
 
+Voir la [fiche d’exploitation en séance](Exploitation-en-seance.md) pour les cinq segments, la bibliothèque avant le profil, les treize points à expérimenter et la vérification des citations.
+
 Distinguer prison ferme, sursis et aménagement dans le format et le rendu. Montrer les limites de chaque peine proposée. Permettre de justifier le choix des textes, conserver leurs versions et distinguer une bibliothèque de groupe du corpus commun. Vérifier les motifs et les citations avec le professeur.
 
 Critère de sortie — chaque groupe peut relier une consigne à une pièce, discuter une source et contester une inférence.
