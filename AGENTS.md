@@ -4,6 +4,22 @@
 
 Lire README.md, LISEZ-MOI.md et les trois documents de docs/. Vérifier git status et respecter les modifications locales. Lire le code réel pour trancher toute ambiguïté entre une intention et une fonction livrée. Communiquer en français.
 
+## Synchronisation Git à chaque session Codex
+
+**Au début de chaque conversation de développement et avant de reprendre un chantier**
+
+1. Vérifier le dépôt Toturi1/Juge-IA, la branche active, son suivi distant et les changements locaux avec `git status -sb`, `git branch -vv` et `git remote -v`. Ne pas afficher d’identifiants sensibles dans le compte rendu.
+2. Exécuter `git fetch origin`. Pour reprendre une branche existante, vérifier que la branche suivie correspond au chantier, puis exécuter `git pull --ff-only` si le répertoire est propre. Pour un nouveau chantier, créer une branche de travail depuis `origin/main` actualisée. Ne pas importer automatiquement main dans une branche en cours.
+3. Si la dernière tâche a été publiée sur une branche non fusionnée, reprendre celle-ci pour poursuivre le même travail. En cas d’ambiguïté, de divergence ou de modifications locales à préserver, examiner la situation avant toute intégration. Ne jamais effacer, remiser ni publier les changements d’autrui par défaut.
+
+**À la fin de chaque tâche modifiant le dépôt, avant la réponse de clôture**
+
+1. Contrôler les différences, effectuer les vérifications adaptées et indexer uniquement les changements de la tâche. Examiner `git diff --cached`, puis créer un commit descriptif. Sans changement à livrer, ne pas créer de commit vide.
+2. Publier les commits de la tâche avec `git push` sur la branche de travail, ou `git push -u origin HEAD` lors de sa première publication. Vérifier la destination et les commits sortants. Aucun push forcé, aucune fusion automatique dans main, aucune écriture sur reference/v0.1.
+3. Vérifier que le dernier commit local correspond à la tête de la branche sur GitHub avec `git ls-remote` ou le connecteur. Signaler la branche à reprendre, le commit, les tests, le statut de publication et tout travail restant local. En cas de refus ou de divergence, conserver le travail, examiner la cause et indiquer précisément ce qui reste à synchroniser.
+
+Si le travail passe exclusivement par le connecteur GitHub, relire la branche et les versions des fichiers avant modification, puis vérifier les changements publiés sur GitHub. Cette opération ne synchronise aucune copie locale. Une discussion sans travail sur le dépôt ne nécessite aucune écriture.
+
 ## Principes du projet
 
 - Les élèves conçoivent leurs juges. Le professeur maîtrise la progression et la révélation. Préserver le désaccord argumenté et le droit à une conclusion incertaine.
