@@ -2,6 +2,10 @@
 
 Seule la référence v0.1 existe. Les autres jalons constituent un ordre de travail proposé. Les dates dépendront de la disponibilité de la classe et des validations du lycée.
 
+## Principe validé pour les activités d’analyse
+
+Une question par cabinet, trois indicateurs au maximum, 5 à 10 minutes et deux ou trois phrases de conclusion. VERDICT réutilise les données déjà disponibles. Les élèves justifient une interprétation et en précisent les limites. Répartir les sujets entre cabinets si utile. Le Laboratoire reste facultatif et ne conditionne jamais la progression.
+
 ## v0.1 · Référence conservée
 
 Démo visuelle à six juges, régie, cabinets, projection, SQLite, requêtes périodiques, appel Mistral configuré, comparaison et export. Le test précédent a utilisé une réponse fournisseur simulée. Déploiement réel et essai payant restent ouverts.
