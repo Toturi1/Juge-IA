@@ -1,0 +1,16 @@
+*.env
+!exemple.env
+.env*
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.pem
+*.key
+*.pfx
+*.bundle
+node_modules/
+exports/
+secrets/
+Verdict-classe*.json
+.DS_Store
