@@ -1,0 +1,35 @@
+# Feuille de route • versions proposées
+
+Seule la référence v0.1 existe. Les autres jalons constituent un ordre de travail proposé. Les dates dépendront de la disponibilité de la classe et des validations du lycée.
+
+## v0.1 · Référence conservée
+
+Démo visuelle à six juges, régie, cabinets, projection, SQLite, requêtes périodiques, appel Mistral configuré, comparaison et export. Le test précédent a utilisé une réponse fournisseur simulée. Déploiement réel et essai payant restent ouverts.
+
+## v0.2 · Fiabiliser la répétition
+
+1. Ajouter un générateur de démo autonome à partir de l’interface, du dossier et de l’image. Vérifier que le HTML fonctionne hors ligne et ne contient aucune clé.
+2. Reproduire les essais dans le dépôt avec une base temporaire et un fournisseur simulé. Tester les rôles, les erreurs, les doubles clics, les quotas, la fermeture et les réponses tardives.
+3. Garantir la conservation du brouillon au changement d’état. Masquer le lien de régie des journaux ordinaires. Tester les accès après renouvellement.
+
+Critère de sortie — deux postes et une projection effectuent les deux phases sans fuite de motifs, perte de dépôt ni appel réel.
+
+## v0.3 · Rendre la comparaison juridiquement lisible
+
+Distinguer prison ferme, sursis et aménagement dans le format et le rendu. Montrer les limites de chaque peine proposée. Permettre de justifier le choix des textes, conserver leurs versions et distinguer une bibliothèque de groupe du corpus commun. Vérifier les motifs et les citations avec le professeur.
+
+Critère de sortie — chaque groupe peut relier une consigne à une pièce, discuter une source et contester une inférence.
+
+## v0.4 · Répéter en conditions réelles
+
+Valider hébergement, données fictives, accès HTTPS, suppression, sauvegarde et budget. Tester un modèle Mistral compatible avec deux cabinets après accord pour les appels facturés. Répéter sur le vidéoprojecteur du lycée. Prévoir des réponses fictives imprimées en cas de panne.
+
+Critère de sortie — la classe peut reprendre après une interruption et le professeur connaît le coût observé par essai.
+
+## v1.0 · Transmettre à un autre enseignant
+
+Préparer portraits et pièces illustrées cohérentes, guide d’animation, exemple exporté sans données de classe et dossier modifiable. Faire rejouer l’audience par un collègue et documenter les obstacles. Clarifier droits et licence avant diffusion élargie.
+
+## Ensuite · Laboratoire expérimental
+
+Répéter à consigne constante, faire varier un facteur, comparer avec les décisions humaines et distinguer variation spontanée et effet possible d’une consigne. Ne pas présenter une série de classe comme une mesure générale de l’impartialité. Préparer un retour à Mistral uniquement sur cas fictifs validés.

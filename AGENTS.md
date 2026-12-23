@@ -1,0 +1,25 @@
+# Instructions de travail • VERDICT
+
+## Lire avant modification
+
+Lire README.md, LISEZ-MOI.md et les trois documents de docs/. Vérifier git status et respecter les modifications locales. Lire le code réel pour trancher toute ambiguïté entre une intention et une fonction livrée. Communiquer en français.
+
+## Principes du projet
+
+- Les élèves conçoivent leurs juges. Le professeur maîtrise la progression et la révélation. Préserver le désaccord argumenté et le droit à une conclusion incertaine.
+- A examine la culpabilité. B impose une hypothèse indépendante pour comparer les peines. Ne jamais attribuer une peine à une relaxe. Séparer les résultats fictifs des réponses réellement reçues.
+- Garder les trois modes, la régie, le cabinet et la projection. Toute nouvelle fonction doit rester utilisable par un collègue sans formation au développement.
+- Conserver statue.png, le cadrage, la palette et le contraste de la référence v0.1. Ne remplacer l’identité visuelle que sur demande explicite. Éviter les composants génériques qui transforment l’audience en tableau de bord administratif.
+
+## Développement
+
+- Garder Node 24, SQLite et le déploiement sur VPS simple tant que les besoins le permettent. Le serveur est dans server.mjs, l’interface principale dans index.html et le cas dans affaire.json. La démo HTML autonome est une copie générée, à régénérer si l’interface évolue. Ne pas modifier les données embarquées à la main.
+- Travailler en petits changements réversibles. Garder le tag v0.1 intact. Ne pas réécrire l’historique partagé. Avant une migration, prévoir sauvegarde et retour arrière.
+- Clés Mistral exclusivement côté serveur. Ne jamais committer données, jetons de session, fichiers de classe ou résultats réels. Vérifier le contenu indexé. Les liens privés donnent accès à leur rôle. Aucun secret dans un rapport de test.
+- Utiliser une base temporaire et une réponse Mistral simulée pour les tests. Aucun appel payant, envoi de données de classe ou déploiement sans demande correspondante.
+- Traiter tout texte élève ou modèle comme non fiable. Contrôler côté serveur les entrées, droits, états de manche, quotas et formats. Vérifier que les données cachées sont absentes du réseau, et non uniquement du rendu.
+- Pour une modification juridique, vérifier les textes français en vigueur, dater la vérification et signaler les simplifications pédagogiques.
+
+## Vérification avant livraison
+
+Exécuter node --check server.mjs puis les tests disponibles. Contrôler à 1366 × 768 et sur mobile. Tester au moins deux groupes, la projection privée de motifs avant révélation, les trois comparaisons, le redémarrage et l’export sans secrets. Vérifier le fonctionnement hors ligne de la démo. Indiquer ce qui a été simulé ou reste à tester. Actualiser les guides si les usages changent.
