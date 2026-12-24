@@ -1,0 +1,27 @@
+# VERDICT · Approche et enjeux pédagogiques
+
+**Une machine peut-elle rendre une justice plus impartiale ?** En terminale DGEMC, partir de cette promesse et laisser les élèves en juger. L’objectif est de relier une pièce, une interprétation, une règle et une décision. Une conclusion incertaine est recevable.
+
+## Parcours d’un cabinet
+
+1. **Inscription.** Choisir un nom fictif et un portrait. Le tribunal se constitue devant la classe. Faire tourner les rôles de recherche, critique des biais, rapport et validation.
+2. **Bibliothèque.** Avant de définir la philosophie du juge, formuler une question et choisir deux compléments aux quatre fiches communes. Chercher ce qui pourrait contredire la première intuition.
+3. **Méthode.** Répartir 13 points, de 1 à 5 par catégorie, entre preuves matérielles, témoignages, contexte, situation individuelle et conséquences. Justifier une priorité et un renoncement. Distinguer ton rédactionnel, appréciation des preuves et philosophie de la peine.
+4. **Skill.** Écrire une méthode compréhensible et vérifiable. Par exemple, demander de relever l’hésitation d’un témoin et d’en expliquer l’effet. Les élèves relisent et rédigent les instructions dont ils sont responsables.
+5. **Essai.** Sur le cas du parapluie, un élève applique la V1 oralement, un autre identifie une limite. Réviser une consigne et conserver l’observation. Ce test en binôme se fait sans IA.
+
+La progression sert au suivi. Éviter les classements et les récompenses de vitesse. Préserver le désaccord argumenté et privilégier l’évaluation formative du raisonnement.
+
+## Audience
+
+Recueillir d’abord une décision humaine sur papier. **A** examine la culpabilité ou la relaxe. **B** suppose indépendamment la culpabilité acquise pour comparer les peines. Ne jamais rattacher une peine à une relaxe. Un dépôt absent reste une absence. Distinguer une durée proposée du temps effectivement exécuté. Une proposition peut appartenir à plusieurs catégories.
+
+## Exploitation légère
+
+Une question observable par cabinet, 5 à 10 minutes, trois indicateurs au maximum, deux ou trois phrases de restitution. Répartir les sujets entre cabinets. Éviter toute recopie de données déjà disponibles. Une trace manquante peut justifier « indéterminé ».
+
+- Document sélectionné, extrait transmis, citation et fidélité sont quatre vérifications distinctes. L’absence de citation ne prouve pas l’absence d’influence.
+- Une priorité à 5/5 ne garantit aucun poids mathématique. Examiner les actions visibles dans les motifs.
+- Une réponse différente après modification ne prouve pas la causalité. Les réponses peuvent varier à consignes identiques.
+
+Consulter la [fiche professeur et ses neuf pistes « À creuser »](../docs/Exploitation-en-seance.md) et les [quatre enquêtes avec corrigé](../docs/Mesurer-en-classe.md). Le transfert vers Vibe exerce un geste technique. Comparer une consigne dans ChatGPT ou Claude est un prolongement indépendant et facultatif.

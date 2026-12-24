@@ -2,7 +2,11 @@
 
 ## Lire avant modification
 
-Lire README.md, LISEZ-MOI.md et les trois documents de docs/. Vérifier git status et respecter les modifications locales. Lire le code réel pour trancher toute ambiguïté entre une intention et une fonction livrée. Communiquer en français.
+Pour reprendre VERDICT dans une nouvelle conversation, commencer par [les décisions prises](contexte/decisions-prises.md), puis lire les fiches de structure, de pédagogie et d’outillage indiquées dans ce fichier. Ces notes résument le projet. Vérifier les informations variables dans Git et le code.
+
+Après un arbitrage ou une évolution significative, actualiser la fiche concernée dans contexte/. Remplacer les informations périmées, distinguer ce qui est livré, validé ou proposé et garder les détails dans docs/. Ne pas y copier de conversations, de secrets ou de données de classe.
+
+Lire README.md, LISEZ-MOI.md et les documents de docs/. Vérifier git status et respecter les modifications locales. Lire le code réel pour trancher toute ambiguïté entre une intention et une fonction livrée. Communiquer en français.
 
 ## Synchronisation Git à chaque session Codex
 
@@ -15,7 +19,7 @@ Lire README.md, LISEZ-MOI.md et les trois documents de docs/. Vérifier git stat
 **À la fin de chaque tâche modifiant le dépôt, avant la réponse de clôture**
 
 1. Contrôler les différences, effectuer les vérifications adaptées et indexer uniquement les changements de la tâche. Examiner `git diff --cached`, puis créer un commit descriptif. Sans changement à livrer, ne pas créer de commit vide.
-2. Publier les commits de la tâche avec `git push` sur la branche de travail, ou `git push -u origin HEAD` lors de sa première publication. Vérifier la destination et les commits sortants. Aucun push forcé, aucune fusion automatique dans main, aucune écriture sur reference/v0.1.
+2. Après validation explicite de l’utilisateur, publier les commits de la tâche avec `git push` sur la branche de travail, ou `git push -u origin HEAD` lors de sa première publication. Vérifier la destination et les commits sortants. Aucun push forcé, aucune fusion automatique dans main, aucune écriture sur reference/v0.1.
 3. Vérifier que le dernier commit local correspond à la tête de la branche sur GitHub avec `git ls-remote` ou le connecteur. Signaler la branche à reprendre, le commit, les tests, le statut de publication et tout travail restant local. En cas de refus ou de divergence, conserver le travail, examiner la cause et indiquer précisément ce qui reste à synchroniser.
 
 Si le travail passe exclusivement par le connecteur GitHub, relire la branche et les versions des fichiers avant modification, puis vérifier les changements publiés sur GitHub. Cette opération ne synchronise aucune copie locale. Une discussion sans travail sur le dépôt ne nécessite aucune écriture.

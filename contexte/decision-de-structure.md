@@ -1,0 +1,31 @@
+# VERDICT · Décision de structure
+
+## Une séance, trois espaces
+
+| Espace | Ce que l’utilisateur fait et voit |
+|---|---|
+| Régie privée | L’enseignant crée la classe, active éventuellement l’atelier, distribue les liens, relit les dépôts, pilote la projection et exporte avant de renouveler la classe. |
+| Cabinet | Un groupe travaille avec son lien privé, retrouve les étapes validées et consulte son propre résultat. |
+| Projection | La classe voit les inscriptions, les cinq segments et les dépôts. Les motivations restent sous scellés jusqu’à la révélation. |
+
+Les contrôles de rôle et de phase sont effectués sur le serveur. Vérifier le contenu des réponses réseau avant de juger une information protégée. Ne jamais projeter la régie.
+
+**Rythme collectif et avancement individuel sont distincts.** Le professeur choisit quand ouvrir l’audience. Le parcours court demeure disponible pour une classe sans atelier. Quand l’atelier est activé, chaque cabinet doit achever les cinq étapes avant son dépôt. Le Laboratoire ne bloque aucune étape.
+
+## Ce qui constitue un juge
+
+VERDICT conserve l’identité, les choix documentaires, la méthode, la répartition des points et les consignes révisées. Le cabinet peut exporter un Skill Markdown ou recopier trois champs dans Vibe Work. Le transfert est manuel et indépendant de la séance.
+
+Pour rendre une décision, le serveur appelle le modèle de conversation de Mistral avec le dossier commun de la phase et les éléments propres au groupe. Il ne récupère aucun agent ni bibliothèque d’un compte personnel. En A, le serveur réserve les deux derniers poids et l’orientation pénale pour B. Les instructions libres communes exigent encore une relecture.
+
+**Trois types de contenus à distinguer**
+
+- Les pièces fictives établissent ce que les élèves peuvent discuter.
+- La synthèse juridique commune encadre l’exercice. Toute évolution juridique nécessite des sources officielles datées et des simplifications explicites.
+- Les six fiches du cabinet guident la lecture. La future bibliothèque de sources juridiques sélectionnables reste à constituer. Préserver un socle indispensable, même si un filtrage des compléments est ajouté.
+
+## Repères visuels
+
+Conserver [la charte](../docs/Charte-graphique.md) et le visuel maître `statue.png`. Sur la couverture, réserver la gauche au titre et garder visage, main et balance à droite. Pendant l’audience, privilégier le texte ivoire sur fond pétrole et les accents orange. Préserver Georgia, les repères monospace et les icônes légendées. Tester au vidéoprojecteur et sur mobile. Animations sobres, réduction des mouvements respectée, aucun son automatique.
+
+Les trois vues actuelles sont Assemblée, Critère et Binôme. Les idées de greffier vocal, de révélations successives et d’interface Laboratoire restent des pistes.
