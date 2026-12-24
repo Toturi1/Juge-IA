@@ -189,6 +189,10 @@ export function avancer(ancien, b, autres) {
     )
     a.choix = b.choix
     a.justification = texte(b.justification, 500)
+    if (b.notes !== undefined) {
+      exiger(typeof b.notes === 'string' && b.notes.length <= 1800, 'Carnet limité à 1 800 caractères.')
+      a.notes = b.notes.trim()
+    }
     a.initial ??= { choix: a.choix, justification: a.justification }
   }
   if (etape === 3) {

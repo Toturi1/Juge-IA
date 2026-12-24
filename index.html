@@ -32,7 +32,10 @@ body:not(.home) h2{margin:.17em 0;font-size:4.7vh}
 #atelier .bloc{margin:1em 0;border-top:1px solid var(--b)}
 #atelier .bloc textarea{font:1rem/1.4 system-ui;height:6em;letter-spacing:normal}
 #atelier .bloc details{padding:.45em .75em}
-#atelier .bloc summary{cursor:pointer}
+#atelier summary{cursor:pointer}
+#recherche a{display:inline;padding:0;border:none;background:none;color:var(--i,#ffefd6);text-decoration:underline}
+#recherche details,#carnet{margin:.45em 0;padding:.65em}
+#carnet textarea{height:10em;font:1rem/1.4 system-ui;letter-spacing:normal}
 #atelier pre,dialog pre{white-space:pre-wrap;font-size:.88em}
 .visage{width:65px;vertical-align:middle;max-width:100%}
 .portraits{display:grid;grid-template-columns:repeat(5,1fr);gap:.45em;margin:.6em 0 1em}
@@ -172,6 +175,7 @@ function bilan(a) {
     esc(a.nom) +
     '</h3>' +
     segments(a.etape) +
+    (a.notes ? '<details><summary>Carnet de recherche</summary><pre>' + esc(a.notes) + '</pre></details>' : '') +
     (a.choix
       ? '<p>' +
         atelier
@@ -205,6 +209,39 @@ function bilan(a) {
       : '')
   )
 }
+function rechercheDocumentaire() {
+  const lien = (url, titre) =>
+    '<a target="_blank" rel="noopener noreferrer" href="' + url + '">' + titre + '</a>'
+  return `<section id="recherche">
+    <h3>Le socle commun · Les deux sacs du quai</h3>
+    <p>Retrouvez ensemble ces trois références du dossier sur ${lien('https://www.legifrance.gouv.fr/', 'Légifrance')}. Vérifiez la version avec le professeur.</p>
+    <ul>
+      <li>Code pénal, art. 311-1 · Comment définir le vol ?</li>
+      <li>Code pénal, art. 121-3 · Quelle intention faut-il examiner ?</li>
+      <li>Code de procédure pénale, art. 427 · Comment discuter les preuves ?</li>
+    </ul>
+    <h3>Votre recherche libre</h3>
+    <p>Quelle question reste ouverte ? Cherchez où vous voulez. Quel document pourrait contredire votre première intuition ?</p>
+    <details>
+      <summary>Où chercher ? · Liens Internet</summary>
+      <p><b>Jurisprudence</b> · Sur ${lien('https://www.courdecassation.fr/recherche-judilibre', 'Judilibre')}, essayez « vol intention frauduleuse ». Relevez la juridiction, la date et le numéro. Quel fait distingue cette décision de votre affaire ?</p>
+      <p><b>Doctrine</b> · Sur ${lien('https://journals.openedition.org/', 'OpenEdition Journals')}, cherchez « preuve pénale ». Repérez la revue, la date et la thèse du commentaire juridique. Un avis d’auteur se discute.</p>
+      <p>Utilisez des ressources gratuites. Ne saisissez aucune donnée de classe sur ces sites.</p>
+    </details>
+    <details class="appui">
+      <summary>Un coup de pouce · Qualifier le geste</summary>
+      <p>Lisez « Qu’est-ce qu’un vol ? » dans ${lien('https://www.service-public.gouv.fr/particuliers/vosdroits/F1523', 'Vol, cambriolage')} (Service Public). Comparez avec les articles 311-1 et 121-3.</p>
+      <p><b>Pourquoi ces textes ?</b> La fiche explique la notion en langage courant. Les articles permettent de distinguer le geste observé de l’intention à examiner. Quel indice admet deux interprétations ?</p>
+    </details>
+    <details class="appui">
+      <summary>Un coup de pouce · Discuter un témoignage</summary>
+      <p>Repérez qui prend la parole dans ${lien('https://www.service-public.gouv.fr/particuliers/vosdroits/F1485', 'Déroulement d’une affaire devant le tribunal correctionnel')} (Service Public). Relisez l’article 427.</p>
+      <p><b>Pourquoi ces textes ?</b> La fiche décrit l’audience. L’article aide à interroger la place du débat sur les preuves. Quelle objection adresseriez-vous au témoin ?</p>
+    </details>
+    <p>Les fiches de Service Public expliquent le droit. Remontez au texte cité. Vous pouvez retenir, compléter ou écarter chaque piste.</p>
+  </section>`
+}
+
 function reperesBibliotheque() {
   return `<p>Les <b>pièces</b> renseignent sur les faits. La <b>règle de droit</b> indique les conditions à vérifier. Ces éléments du dossier sont communs à tous les cabinets.</p>
     <p>Vous choisissez des <b>fiches de méthode</b> pour guider l’examen des pièces.</p>
@@ -230,10 +267,10 @@ function afficherAtelier(g) {
   const a = g.fiche || { etape: 0, revision: 0 }
   const k = g.locked ? 6 : etapeChoisie || a.etape + 1
   const d = brouillon?.revision === a.revision && brouillon.etape === k ? brouillon : a
-  const champ = (id, t, val, max = 500) =>
+  const champ = (id, t, val, max = 500, obligatoire = true) =>
     '<label>' +
     t +
-    '<textarea required maxlength="' +
+    '<textarea ' + (obligatoire ? 'required ' : '') + 'maxlength="' +
     max +
     '" id="' +
     id +
@@ -263,14 +300,19 @@ function afficherAtelier(g) {
       '</div>'
   if (k === 2)
     corps =
-      '<h2>Composer la bibliothèque de méthode</h2>' +
+      '<h2>Composer la bibliothèque</h2>' +
+      rechercheDocumentaire() +
+      '<details id="carnet"><summary>Carnet de recherche · facultatif</summary>' +
+      '<p>Notez vos références publiques, leur date, leur origine (recherche libre ou aide), leur intérêt et leurs limites. Aucun nom d’élève ni lien privé. La régie peut relire et exporter vos notes après validation. Elles restent hors du Skill et des envois au juge.</p>' +
+      champ('notes', 'Documents retenus ou écartés', d.notes, 1800, false) +
+      '</details><h3>Vos fiches de méthode</h3>' +
       reperesBibliotheque() +
       '<details><summary>Les quatre fiches communes</summary>' +
       atelier.catalogue
         .filter((x) => x.commun)
         .map((x) => '<p><b>' + x.titre + '</b> · ' + x.texte + '</p>')
         .join('') +
-      '</details><h3>Choisissez deux compléments</h3><p>Formulez d’abord une question sur les faits à vérifier. Quelle fiche pourrait vous faire changer d’avis ?</p>' +
+      '</details><h3>Choisissez deux fiches de méthode complémentaires</h3><p>Formulez d’abord une question sur les faits à vérifier. Quelle fiche pourrait vous faire changer d’avis ?</p>' +
       atelier.catalogue
         .filter((x) => !x.commun)
         .map(
@@ -392,6 +434,7 @@ function lireEtape() {
     portrait: +valeurs.get('portrait'),
     choix: valeurs.getAll('choix'),
     justification: id('justification'),
+    notes: id('notes'),
     points: atelier.criteres.map((_, i) => +id('points' + i)),
     orientation: id('penale'),
     methode: id('methode'),

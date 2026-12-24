@@ -35,6 +35,11 @@ try {
       await page.check('input[name=portrait][value="' + (i + 1) + '"]')
       await valider()
       await page.check('input[value=T]')
+      assert.equal(await page.locator('#notes').getAttribute('required'), null)
+      if (i === 1) {
+        await page.locator('#carnet summary').click()
+        await page.fill('#notes', 'Note du second cabinet')
+      }
       await page.check('input[value=V]')
       await page.fill('#justification', 'Contrôler le témoignage')
       await valider()
