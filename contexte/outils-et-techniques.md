@@ -14,7 +14,7 @@ Suivre [AGENTS.md](../AGENTS.md). Utiliser Git en ligne de commande, hors dossie
 | [scripts/atelier.mjs](../scripts/atelier.mjs) | Catalogue, étapes, points, export du Skill et recherche lexicale expérimentale |
 | [scripts/generer-demo.mjs](../scripts/generer-demo.mjs) | Génération de Verdict-Demo.html depuis les sources et l’image |
 
-Un processus, une base, une classe active de 2 à 12 cabinets. Le navigateur interroge le serveur environ toutes les 1,8 seconde. Les étapes validées persistent. Le texte non envoyé peut se perdre au rechargement.
+Un processus, une base, une classe active de 2 à 12 cabinets. Le navigateur interroge le serveur environ toutes les 1,8 seconde. Les étapes validées persistent. La relecture d’une étape validée permet de revenir au brouillon en cours. Ce brouillon reste en mémoire dans l’onglet et se perd au rechargement ou si une étape antérieure est revalidée.
 
 ## Essayer et vérifier
 

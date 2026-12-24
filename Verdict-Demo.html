@@ -306,6 +306,7 @@ function group(){
 const jalons = ['Inscription', 'Bibliothèque', 'Méthode', 'Skill', 'Essai']
 let etapeChoisie = 0,
   brouillon = null,
+  enPause = null,
   essaiDemo = null
 function portrait(n) {
   const casque = [
@@ -453,7 +454,7 @@ function afficherAtelier(g) {
         .filter((x) => x.commun)
         .map((x) => '<p><b>' + x.titre + '</b> · ' + x.texte + '</p>')
         .join('') +
-      '</details><p>Choisissez deux compléments. Lequel pourrait nuancer votre première hypothèse ?</p>' +
+      '</details><p>Avant de choisir, formulez ensemble une question sur les faits à vérifier. Choisissez deux compléments. Lequel pourrait vous faire changer d’avis ?</p>' +
       atelier.catalogue
         .filter((x) => !x.commun)
         .map(
@@ -469,6 +470,7 @@ function afficherAtelier(g) {
             '</span></label>',
         )
         .join('') +
+      '<p id="selection" role="status"></p>' +
       champ('justification', 'Pourquoi ces deux choix ?', d.justification)
   if (k === 3)
     corps =
@@ -488,7 +490,7 @@ function afficherAtelier(g) {
       champ('methode', 'Une priorité et un renoncement à justifier', d.methode)
   if (k === 4)
     corps =
-      '<h2>Écrire le Skill</h2><details><summary>Relire les priorités et les fiches</summary><p>' +
+      '<h2>Écrire les consignes du juge (Skill)</h2><details><summary>Relire les priorités et les fiches</summary><p>' +
       atelier.criteres.map((c, i) => c + ' ' + a.points[i] + '/5').join(' · ') +
       '</p>' +
       atelier
@@ -501,7 +503,7 @@ function afficherAtelier(g) {
       champ(
         'skill',
         'Méthode du juge · V1',
-        d.skill ||
+        d.skill ??
           'Distinguer les faits des interprétations. Évaluer la fiabilité des pièces. Qualifier les faits selon les règles fournies. Examiner la responsabilité et discuter une objection avant de motiver la décision.',
         1600,
       )
@@ -515,7 +517,7 @@ function afficherAtelier(g) {
       esc(a.skill) +
       '</blockquote>' +
       champ('observation', 'Quelle limite avez-vous observée ?', d.observation) +
-      champ('skill', 'Réécrivez une consigne · V2', d.skill, 1600)
+      champ('skill', 'Modifiez une consigne dans le texte ci-dessous. Gardez les autres · V2', d.skill, 1600)
   if (k === 6 || g.locked)
     corps =
       (a.nom ? bilan(a) : '<p>Inscription fermée.</p>') +
@@ -540,17 +542,20 @@ function afficherAtelier(g) {
       : '<nav>' +
         jalons
           .map((j, i) =>
-            i < a.etape && k !== i + 1
+            i < a.etape && !etapeChoisie
               ? btn(j, 'retour:' + (i + 1))
               : '<span class="' + (k === i + 1 ? 'lit' : 'dim') + '">' + j + '</span>',
           )
           .join('') +
         '</nav>') +
+    (etapeChoisie
+      ? btn(a.etape === 5 ? 'Revenir au bilan sans modifier' : 'Reprendre le brouillon sans modifier', 'reprendre')
+      : '') +
     corps +
     (g.locked || k === 6
       ? ''
       : '<button class="on">' +
-        (k === 5 ? 'Prendre place au tribunal' : 'Valider et passer à l’étape suivante') +
+        (etapeChoisie ? 'Revalider cette étape' : k === 5 ? 'Prendre place au tribunal' : 'Valider et passer à l’étape suivante') +
         '</button>') +
     '</form>'
   )
@@ -574,6 +579,14 @@ function lireEtape() {
     observation: id('observation'),
   }
 }
+function actualiserSelection() {
+  if (!$('selection')) return
+  const n = $('atelier').querySelectorAll('input[name=choix]:checked').length
+  $('selection').textContent = n + ' / 2 compléments' +
+    (n > 2 ? ' · Décochez ' + (n - 2) + (n === 3 ? ' fiche.' : ' fiches.') : '')
+  $('atelier').querySelector('button.on').disabled = n !== 2
+}
+
 function actualiserPoints() {
   if (!$('reste')) return
   const n = 13 - lireEtape().points.reduce((a, b) => a + b, 0)
@@ -587,6 +600,7 @@ function montrerCabinet() {
   if (
     $('atelier') &&
     $('atelier').dataset.revision === String(g.fiche?.revision ?? 0) &&
+    +$('atelier').dataset.etape === (etapeChoisie || (g.fiche?.etape ?? 0) + 1) &&
     +$('atelier').dataset.etape <= 5 &&
     !g.locked &&
     !busy
@@ -625,6 +639,7 @@ function render(){
  if(S.role==='group'&&S.atelier){
   $('app').innerHTML=h+montrerCabinet()
   actualiserPoints()
+  actualiserSelection()
   return
  }
  if(S.role==='group'){
@@ -686,12 +701,13 @@ async function send(b={}){
  const stamp=JSON.stringify(data)
  if(current===seq&&(stamp!==last||b.action)){
  if(admin && (data.project!==S.project || data.phase!==p))$('pop').close()
- if(b.action==='avancer'){brouillon=null;etapeChoisie=0;scrollTo(0,0)}
+ if(b.action==='avancer'){brouillon=null;enPause=null;etapeChoisie=0;scrollTo(0,0)}
  S=data;cases=S.cases;last=stamp;render();if(screenMode){$('pop').close();scrollTo(0,0)}}
  }catch(e){msg(e.message);if(!S)$('app').textContent='Accès indisponible. Vérifiez votre lien.'}finally{pending--}
 }
 function compare(view=r.view,filter=r.filter,pair=r.pair){send({action:'compare',view,filter,pair})}
 document.onchange=e=>{
+ if(e.target.name==='choix')actualiserSelection()
  if(e.target.id.startsWith("points"))actualiserPoints()
  if(e.target.id==='critere')compare('Critère',e.target.value)
  if(e.target.id.startsWith('juge')){let pair=[+$('juge0').value,+$('juge1').value];if(pair[0]===pair[1]){pair.reverse();pair[e.target.id==='juge0'?1:0]=r.pair[e.target.id==='juge0'?0:1]}compare('Binôme',r.filter,pair)}
@@ -701,12 +717,12 @@ document.onsubmit=async e=>{
  if(busy)return
  if(e.target.id==='atelier'){
   const b=lireEtape()
-  if(b.etape<=(G[0].fiche?.etape||0) && !confirm('Revalider cette étape et reprendre les suivantes ?'))return
+  if(b.etape<=(G[0].fiche?.etape||0) && !confirm('Revalider cette étape ? Vous devrez refaire les étapes suivantes et perdrez le brouillon en cours.'))return
   busy=true
   try{
    if(essaiDemo){
     G[0].fiche=atelier.avancer(G[0].fiche,b,[])
-    etapeChoisie=0;brouillon=null;render();scrollTo(0,0)
+    etapeChoisie=0;brouillon=null;enPause=null;render();scrollTo(0,0)
    }else await send(b)
   }catch(err){msg(err.message)}finally{busy=false}
   return
@@ -724,10 +740,22 @@ document.onclick=e=>{
   S={role:'group',atelier:true,phase:'A',r:{page:'Atelier'},groups:[{id:0,results:{}}]}
   render();return
  }
- if(k==='quitter'){S=essaiDemo;essaiDemo=null;etapeChoisie=0;brouillon=null;render();return}
+ if(k==='quitter'){S=essaiDemo;essaiDemo=null;etapeChoisie=0;brouillon=null;enPause=null;render();return}
  if(k==='activer'&&confirm('Activer les cinq étapes pour cette classe ? Les cabinets devront terminer l’atelier avant de déposer.'))send({action:'atelier'})
  if(k==='fiche')modal(bilan(G[+v].fiche))
- if(k==='retour'&&!busy){etapeChoisie=+v;render();scrollTo(0,0)}
+ if(k==='retour'&&!busy){
+  enPause=G[0].fiche.etape<5 ? lireEtape() : null
+  etapeChoisie=+v
+  render()
+  scrollTo(0,0)
+ }
+ if(k==='reprendre'&&!busy){
+  etapeChoisie=0
+  brouillon=enPause
+  enPause=null
+  render()
+  scrollTo(0,0)
+ }
  if(k==='vibe'){
   const f=atelier.ficheVibe(G[0].fiche)
   modal('<h2>Créer le Skill dans Vibe Work</h2><p>Dans Contexte → Skills → New Skill, recopiez ces trois champs. Cliquez dans chaque zone pour sélectionner son contenu.</p>'+
