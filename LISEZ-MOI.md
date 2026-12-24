@@ -1,4 +1,4 @@
-# VERDICT • DGEMC • v0.2 en préparation
+# VERDICT • DGEMC • atelier v0.3
 
 ## Répétition
 Ouvrir Verdict-Demo.html dans un navigateur, sans installation. Les six juges et les sorties sont inventés. Commencer par « Ouvrir l’audience », puis « Critère » pour comparer les trois juges orientés vers la réinsertion. En binôme, changer les noms dans les listes. Le bouton plein écran se trouve en haut à droite. La démo démarre en B pour montrer les sanctions. Elle est indépendante des vraies sessions.
@@ -17,6 +17,22 @@ Sur VPS, utiliser un utilisateur de service dédié sans privilèges et un répe
     }
 
 Ne jamais exposer le répertoire comme site statique. Le serveur sert uniquement la page, son illustration et l’API. Remplacer http://127.0.0.1:8787 par l’origine HTTPS dans l’URL de régie, sans toucher au fragment. Protéger journaux, secrets et sauvegardes. Restreindre les accès au réseau autorisé et prévoir une limitation de débit en amont. Le lien de régie reste valide après renouvellement de classe. En cas de fuite, arrêter le service et repartir avec une base neuve et des accès renouvelés. Ne jamais projeter la régie.
+
+## Atelier facultatif avant l’audience
+
+Sauvegarder la classe avant mise à jour. Conserver le dossier scripts avec atelier.mjs et recharger les onglets. Pour revenir à la version précédente, reprendre le code précédent et une copie de la sauvegarde antérieure.
+
+1. En A, sur une nouvelle classe, avant les dépôts, choisir **Activer l’atelier**. Le bouton **Tribunal** retrouve la projection des portraits après un changement de page. Pour garder le parcours court, ne pas activer l’atelier. Une fois activé, il reste associé à la classe jusqu’à son renouvellement.
+2. Chaque cabinet réserve un nom fictif et un portrait. Les cinq segments indiquent les étapes validées. La régie peut lire les fiches avec **Consulter**. L’écran collectif montre l’identité et l’avancement. Utiliser des noms qui ne dévoilent aucune position.
+3. Le cabinet sélectionne deux compléments en plus de quatre fiches communes, justifie sa sélection et répartit treize points de 1 à 5 par critère. Les fiches sont des aides à la lecture. Le dossier et les règles de l’affaire restent communs. Les six fiches courtes sont envoyées intégralement avec la décision, sans filtrage automatique.
+4. Le groupe écrit la V1, la teste oralement en binôme sur le cas du parapluie puis consigne une observation et modifie la consigne pour la V2. Cet exercice n’appelle aucun modèle. Seules les étapes validées sont enregistrées sur le serveur. Revalider une étape antérieure oblige à repasser les suivantes. Après un dépôt, le profil est verrouillé tant que le résultat est conservé.
+5. Attendre que les groupes soient prêts avant de révéler ou de passer en B. Suivre le parcours d’audience habituel. L’envoi explicite au modèle utilise la V2 et les priorités pertinentes pour la phase. Les deux dernières pondérations et l’orientation sont réservées à B. Éviter les instructions sur la sanction dans la méthode commune. L’export JSON conserve la trace des fiches transmises.
+
+### Réutiliser le Skill dans Vibe Work
+
+Après l’essai, **Exporter SKILL.md** télécharge un fichier autonome. **Utiliser dans Vibe** affiche les champs à copier dans Contexte → Skills → New Skill. Donner le titre, la description et le corps du Skill, puis choisir Create Skill. Dans une conversation vierge, taper / et choisir le juge. Fournir séparément le cas fictif et la question. Les fiches de méthode sont déjà incluses. Ne pas transmettre les liens de classe. Voir [la documentation Mistral](https://docs.mistral.ai/vibe/work/web/skills).
+
+Le transfert reste facultatif. VERDICT ne lit pas les comptes Vibe et ne synchronise pas leurs modifications. Ses appels passent par l’API de conversation avec ses propres règles de phase et de format. Les réponses peuvent donc différer. Pour un exercice court, comparer une seule consigne observable sur le même cas.
 
 ## Séance
 1. Régie, Nouvelle classe, 2 à 12 groupes. Les anciens résultats sont remplacés. Exporter avant. Distribuer chaque lien de cabinet en privé. Écran de projection ouvre un second onglet à déplacer sur l’écran étendu. Les vues se synchronisent par interrogation toutes les 1,8 seconde, hors latence réseau.

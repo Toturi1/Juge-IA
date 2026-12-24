@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const fichier = nom => new URL('../' + nom, import.meta.url)
+const fichier = (nom) => new URL('../' + nom, import.meta.url)
 export const destination = fichier('Verdict-Demo.html')
 
 export function genererDemo() {
@@ -16,7 +16,15 @@ export function genererDemo() {
   if (!affaire.A || !affaire.B) throw new Error('Dossier incomplet')
 
   // Conserver le format du JSON et empêcher une pièce de fermer la balise script.
+  const atelier = readFileSync(fichier('scripts/atelier.mjs'), 'utf8')
   return page
+    .replace(
+      "import * as atelier from './atelier.mjs'",
+      () =>
+        'const atelier = (()=>{\n' +
+        atelier.replace(/^export /gm, '') +
+        '\nreturn { avancer, catalogue, sources, criteres, orientations, ficheVibe, exporter, essai } })()',
+    )
     .replaceAll('url(statue.png)', () => 'url(data:image/png;base64,' + image + ')')
     .replace(marqueur, () => dossier.replaceAll('<', '\\u003c'))
 }

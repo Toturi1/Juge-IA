@@ -12,6 +12,12 @@ Une machine peut-elle rendre une justice plus impartiale ? En terminale DGEMC, l
 
 Ouvrir la branche main dans Codex et créer une branche de travail à partir de celle-ci. L’archive locale antérieure à la publication a un historique distinct. Pour reprendre le projet, cloner ce dépôt dans un nouveau dossier et conserver l’archive comme sauvegarde.
 
+### Atelier des juges · v0.3
+
+Dans Verdict-Demo.html, choisir **Essayer l’atelier** sur la couverture. Le parcours individuel est éphémère et sans API. Pour une classe, voir [le guide de la régie](LISEZ-MOI.md). Le catalogue de départ contient des fiches de méthode. Il reste à constituer et vérifier le corpus juridique avec le professeur.
+
+Le serveur et le générateur utilisent désormais aussi scripts/atelier.mjs. Conserver ce fichier lors de la mise à jour. Après modification du module, régénérer la démo. Pour tester l’atelier avec la régie, la projection et deux cabinets simulés, utiliser `node scripts/verifier-classe.mjs --atelier`. Sans cette option, le test joue le parcours court.
+
 ### Premier lot de la v0.2
 
 Le générateur et les contrôles de la démo sont disponibles ci-dessous. Ils fonctionnent sans compte Mistral.

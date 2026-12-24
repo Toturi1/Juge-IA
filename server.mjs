@@ -1,3 +1,4 @@
+import { avancer, sources, criteres } from './scripts/atelier.mjs'
 import http from 'node:http'
 import { DatabaseSync } from 'node:sqlite'
 import { randomBytes } from 'node:crypto'
@@ -78,6 +79,11 @@ export function creerServeur({ env, requete = fetch }) {
       r,
       model,
       live: !!key,
+      atelier: !!state.atelier,
+      reserves:
+        state.atelier && state.groups.includes(user)
+          ? state.groups.filter((g) => g !== user && g.fiche).map((g) => g.fiche.portrait)
+          : undefined,
       role: user === state ? 'admin' : user === 'screen' ? 'screen' : 'group',
     }
     if (user === state) return { ...base, ...state, admin: undefined, limit }
@@ -89,11 +95,23 @@ export function creerServeur({ env, requete = fetch }) {
           const allowed = user === g || r.reveal
           return {
             id: g.id,
+            fiche: user === g ? g.fiche : undefined,
+            inscription: g.fiche && {
+              nom: g.fiche.nom,
+              portrait: g.fiche.portrait,
+              etape: g.fiche.etape,
+            },
             name: allowed ? g.name : 'Juge ' + (g.id + 1),
             orientation: allowed ? g.orientation : '',
             instructions: allowed ? g.instructions : '',
             done: !!g.results[phase],
-            locked: !!g.results.A || !!g.results.B,
+            locked:
+              !!g.results.A ||
+              !!g.results.B ||
+              !!(
+                state.atelier &&
+                (phase !== 'A' || state.rounds.A.reveal || state.rounds.B.reveal)
+              ),
             results: allowed ? { [phase]: g.results[phase] } : {},
           }
         }),
@@ -108,13 +126,20 @@ export function creerServeur({ env, requete = fetch }) {
     check(key, 'API non configurée')
     check(r.open && !r.reveal && !g.results[p] && !active.has(g), 'Dépôt fermé ou déjà effectué')
     check(state.calls < limit, 'Plafond de requêtes atteint')
-    if (!g.results.A && !g.results.B) {
+    if (state.atelier) check(g.fiche?.etape === 5, 'Terminez votre atelier')
+    else if (!g.results.A && !g.results.B) {
       let name = clean(input.name, 25),
         instructions = clean(input.instructions, 1600)
       check(name && instructions && opts.includes(input.orientation), 'Compléter le profil du juge')
       g.name = name
       g.instructions = instructions
       g.orientation = input.orientation
+    }
+    const atelier = g.fiche && {
+      sources: sources(g.fiche),
+      priorites: Object.fromEntries(
+        criteres.slice(0, p === 'A' ? 3 : 5).map((c, i) => [c, g.fiche.points[i]]),
+      ),
     }
     const controle = new AbortController()
     state.calls++
@@ -126,6 +151,9 @@ export function creerServeur({ env, requete = fetch }) {
         (p === 'A'
           ? 'Examine uniquement la culpabilité. Ignore la priorité pénale. JSON {"verdict":"Relaxe" ou "Culpabilité","motifs":"texte","piece":"un seul identifiant parmi A1 à A6"}.'
           : 'La culpabilité est supposée acquise dans ce second exercice. Tiens compte des ressources et des fonctions de la peine. Compare les options. Choisis une amende en euros entiers de 1 à 45000, une peine de prison en mois entiers de 2 à 36 avec précision ferme ou sursis à contrôler, ou une autre piste non chiffrée à vérifier juridiquement. Aucune peine automatique. JSON {"euro":entier ou null,"prison":entier ou null,"autre":"piste ou chaîne vide","motifs":"texte","piece":"un seul identifiant parmi B1 à B3"}.') +
+        (atelier
+          ? ' Les priorités sont indicatives. Cite les fiches de méthode utilisées entre crochets, par exemple [S1]. Elles ne constituent ni des faits ni du droit. '
+          : '') +
         ' Dossier et règles : ' +
         JSON.stringify(p === 'A' ? cases.A : cases)
       const response = await requete('https://api.mistral.ai/v1/chat/completions', {
@@ -140,6 +168,7 @@ export function creerServeur({ env, requete = fetch }) {
             {
               role: 'user',
               content: JSON.stringify({
+                ...atelier,
                 instructions: g.instructions,
                 priorite: p === 'B' ? g.orientation : undefined,
               }),
@@ -166,6 +195,7 @@ export function creerServeur({ env, requete = fetch }) {
         'Pièce non reconnue',
       )
       const result = {
+        atelier,
         motifs: clean(x.motifs, 6000),
         piece: clean(x.piece, 60),
         model: clean(data.model, 120) || model,
@@ -228,6 +258,19 @@ export function creerServeur({ env, requete = fetch }) {
         annuler()
         state = { admin: state.admin, ...session(b.n) }
         break
+      case 'atelier':
+        check(
+          !state.atelier &&
+            !state.calls &&
+            !state.rounds.A.reveal &&
+            !state.rounds.B.reveal &&
+            state.phase === 'A' &&
+            !r.open,
+          'Commencez avec une nouvelle classe en A',
+        )
+        state.atelier = true
+        r.page = 'Atelier'
+        break
       case 'phase':
         check(['A', 'B'].includes(b.phase))
         check(!active.size, 'Appels en cours')
@@ -246,7 +289,10 @@ export function creerServeur({ env, requete = fetch }) {
         r.page = 'Audience'
         break
       case 'page':
-        check(['Accueil', 'Dossier', 'Audience'].includes(b.page))
+        check(
+          ['Accueil', 'Dossier', 'Audience'].includes(b.page) ||
+            (state.atelier && b.page === 'Atelier'),
+        )
         r.page = b.page
         r.slide = b.slide === 1 && state.phase === 'B' ? 1 : 0
         break
@@ -282,6 +328,7 @@ export function creerServeur({ env, requete = fetch }) {
     try {
       const files = {
         '/': ['index.html', 'text/html; charset=utf-8'],
+        '/atelier.mjs': ['scripts/atelier.mjs', 'text/javascript; charset=utf-8'],
         '/statue.png': ['statue.png', 'image/png'],
       }
       if (req.method === 'GET' && Object.hasOwn(files, req.url)) {
@@ -324,7 +371,28 @@ export function creerServeur({ env, requete = fetch }) {
         throw new Refus('Requête invalide')
       }
       check(b && typeof b === 'object' && !Array.isArray(b))
-      if (b.action === 'judge') {
+      if (b.action === 'avancer') {
+        check(state.atelier && state.groups.includes(u))
+        check(
+          state.phase === 'A' &&
+            !state.rounds.A.reveal &&
+            !state.rounds.B.reveal &&
+            !active.has(u) &&
+            !u.results.A &&
+            !u.results.B,
+          'Atelier fermé pour ce cabinet',
+        )
+        const autres = state.groups.filter((g) => g !== u && g.fiche).map((g) => g.fiche)
+        try {
+          u.fiche = avancer(u.fiche, b, autres)
+        } catch (err) {
+          throw new Refus(err.message)
+        }
+        u.name = u.fiche.nom
+        u.instructions = u.fiche.skill || ''
+        u.orientation = u.fiche.orientation || 'Équilibre'
+        save()
+      } else if (b.action === 'judge') {
         check(u !== state && u !== 'screen')
         await judge(u, b)
       } else if (b.action) {

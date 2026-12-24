@@ -26,10 +26,44 @@ try {
   ])
   const cliquer = (action) => regie.locator('[data-act="' + action + '"]').click()
   const cabinets = [premier, second]
-  for (const [i, page] of cabinets.entries()) {
-    await page.fill('#name', 'Cabinet fictif ' + i)
-    await page.fill('#rules', 'Consigne fictive ' + i)
-  }
+  const atelier = process.argv.includes('--atelier')
+  if (atelier) {
+    await cliquer('activer')
+    for (const [i, page] of cabinets.entries()) {
+      const valider = () => page.locator('#atelier button.on').click()
+      await page.fill('#nom', 'Cabinet fictif ' + i)
+      await page.check('input[name=portrait][value="' + (i + 1) + '"]')
+      await valider()
+      await page.check('input[value=T]')
+      await page.check('input[value=V]')
+      await page.fill('#justification', 'Contrôler le témoignage')
+      await valider()
+      await page.selectOption('#points0', '5')
+      assert.ok(await page.locator('#atelier button.on').isDisabled())
+      await page.selectOption('#points1', '5')
+      await page.fill('#methode', 'Priorité aux preuves')
+      await valider()
+      await page.fill('#skill', 'Comparer les pièces')
+      await valider()
+      await page.fill('#observation', 'Une contradiction est ignorée')
+      await page.fill('#skill', 'Consigne fictive ' + i)
+      await valider()
+      const fichier = page.waitForEvent('download')
+      await page.click('[data-act=exportSkill]')
+      const skill = readFileSync(await (await fichier).path(), 'utf8')
+      assert.ok(
+        skill.includes('Consigne fictive ' + i) && skill.includes('[V]') && !skill.includes('[R]'),
+      )
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    }
+    await ecran.getByText('2 / 2 juges inscrits').waitFor()
+    await ecran.getByText('Prêt à siéger', { exact: false }).nth(1).waitFor()
+    assert.doesNotMatch(await ecran.innerText('main'), /Consigne fictive/)
+  } else
+    for (const [i, page] of cabinets.entries()) {
+      await page.fill('#name', 'Cabinet fictif ' + i)
+      await page.fill('#rules', 'Consigne fictive ' + i)
+    }
   for (const phase of ['A', 'B']) {
     if (phase === 'B') {
       await cliquer('phase:B')
@@ -40,9 +74,12 @@ try {
     for (const [i, page] of cabinets.entries()) {
       const bouton = page.getByText('Interroger Mistral et déposer')
       await bouton.waitFor()
-      assert.equal(await page.inputValue('#rules'), 'Consigne fictive ' + i)
-      assert.equal(await page.isDisabled('#rules'), phase === 'B')
-      if (phase === 'A') assert.ok(await page.evaluate(() => document.activeElement.id === 'rules'))
+      if (!atelier) {
+        assert.equal(await page.inputValue('#rules'), 'Consigne fictive ' + i)
+        assert.equal(await page.isDisabled('#rules'), phase === 'B')
+        if (phase === 'A')
+          assert.ok(await page.evaluate(() => document.activeElement.id === 'rules'))
+      }
       await bouton.click()
       await page.getByText('Motivation simulée ' + phase).waitFor()
     }

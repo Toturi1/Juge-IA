@@ -25,8 +25,223 @@ body:not(.home) h2{margin:.17em 0;font-size:4.7vh}
 .board.compact .icons>div{padding:.1em}
 .board.compact .icons{margin:.1em 0}
 }
+
+#atelier{max-width:860px;overflow-wrap:anywhere}
+#atelier nav{font-size:.85em;justify-content:space-between}
+#atelier textarea{height:5em}
+#atelier #skill{height:10em}
+#atelier pre,dialog pre{white-space:pre-wrap;font-size:.88em}
+.visage{width:65px;vertical-align:middle;max-width:100%}
+.portraits{display:grid;grid-template-columns:repeat(5,1fr);gap:.45em;margin:.6em 0 1em}
+.portraits label{display:flex;flex-direction:column;align-items:center;position:relative;padding:.25em;background:#00191c;cursor:pointer;border:2px solid transparent}
+.portraits label:has(:checked),.portraits label:focus-within{border-color:var(--o);background:#345055}
+.portraits label:has(:disabled){opacity:.45;cursor:default}
+.portraits input{position:absolute;width:100%;height:100%;opacity:0;cursor:inherit;margin:0}
+.portraits .visage{width:min(7vh,100%)}
+.segments{display:flex;gap:6px;margin:.7em 0}
+.segments i{height:7px;flex:1;background:#345055}
+.segments .fait{background:var(--o)}
+.panel .visage{float:right;width:22%;margin-left:.4em}
+.panel button{margin-left:.7em}
+#atelier .poids,#atelier .source{display:flex;justify-content:space-between;gap:.8em;align-items:center;letter-spacing:normal;text-transform:none;font:inherit;color:inherit;padding:.4em;border-bottom:1px solid #345055}
+.source input{width:1.2em;height:1.2em;flex:none;accent-color:var(--o)}
+.source span{flex:1}
+@media(max-width:500px){#atelier{padding:.7em}.portraits{gap:.15em}.portraits label{padding:.12em}#atelier select{max-width:100%}}
 </style><main id="app"></main><dialog id="pop"></dialog><aside id="msg"></aside><div id="mark"></div>
-<script>
+<script type="module">
+const atelier = (()=>{
+// Expérience hors ligne. Le catalogue et la question sont fournis par le professeur.
+const criteres = [
+  'Preuves matérielles',
+  'Témoignages',
+  'Contexte',
+  'Situation individuelle',
+  'Conséquences',
+]
+
+function mots(texte) {
+  return new Set(texte.toLowerCase().match(/\p{L}{4,}/gu) ?? [])
+}
+
+function preparer(catalogue, cabinet, question, plafond, total = 13) {
+  const { points, choix, skill } = cabinet
+  if (
+    !Array.isArray(points) ||
+    points.length !== criteres.length ||
+    !points.every((n) => Number.isInteger(n) && n >= 1 && n <= 5) ||
+    points.reduce((a, b) => a + b, 0) !== total
+  )
+    throw Error('Répartition invalide')
+  if (!Number.isSafeInteger(plafond) || plafond < 1) throw Error('Plafond invalide')
+  if (choix.some((id) => !catalogue.some((doc) => doc.id === id))) throw Error('Source inconnue')
+
+  // Seuls les compléments sont classés, sans utiliser le profil comme requête.
+  const termes = mots(question)
+  const disponibles = catalogue.filter((doc) => doc.commun || choix.includes(doc.id))
+  const complements = disponibles
+    .filter((doc) => !doc.commun)
+    .map((doc) => ({
+      doc,
+      score: [...mots(doc.texte)].filter((mot) => termes.has(mot)).length,
+    }))
+    .sort((a, b) => b.score - a.score || a.doc.id.localeCompare(b.doc.id, 'fr'))
+
+  const transmis = disponibles.filter((doc) => doc.commun)
+  const taille = (docs) => new TextEncoder().encode(JSON.stringify(docs)).length
+  if (taille(transmis) > plafond) throw Error('Socle trop long, revoir le plafond')
+  for (const { doc, score } of complements) {
+    if (score && taille([...transmis, doc]) <= plafond) transmis.push(doc)
+  }
+
+  const priorites = Object.fromEntries(criteres.map((nom, i) => [nom, points[i]]))
+  return {
+    disponibles: disponibles.map((doc) => doc.id),
+    octetsSources: taille(transmis),
+    message: { question, skill, priorites, sources: transmis },
+  }
+}
+
+function verifierCitations(preparation, citations) {
+  return citations.map((id) => ({
+    id,
+    transmis: preparation.message.sources.some((doc) => doc.id === id),
+  }))
+}
+
+// Fiches de méthode originales. Les pièces et la synthèse juridique restent dans affaire.json.
+const catalogue = [
+  ['S1', 'Faits', 'Distinguer ce qui a été observé de ce qui est supposé.'],
+  ['S2', 'Qualification', 'Relier chaque condition de la règle fournie à une pièce précise.'],
+  ['S3', 'Contradiction', 'Formuler la meilleure objection à sa propre lecture.'],
+  ['S4', 'Motivation', 'Expliquer le passage des indices à la conclusion et ses limites.'],
+  ['T', 'Témoignage', 'Vérifier la distance, le bruit et le degré de certitude du témoin.'],
+  [
+    'V',
+    'Image',
+    'Décrire le geste visible avant d’en déduire une intention. Une image muette ne prouve pas ce qui a été entendu.',
+  ],
+  [
+    'H',
+    'Chronologie',
+    'Distinguer l’heure d’envoi, de lecture et de réponse. Signaler toute heure inconnue.',
+  ],
+  [
+    'R',
+    'Réparation',
+    'Distinguer les faits au moment du geste des efforts de réparation ultérieurs.',
+  ],
+].map(([id, titre, texte], i) => ({ id, titre, texte, commun: i < 4 }))
+
+const orientations = ['Équilibre', 'Réinsertion', 'Sanction']
+const essai =
+  'Une caméra muette montre une personne sortir avec un parapluie. Un témoin croit avoir signalé une erreur. La personne revient vingt minutes plus tard. Peut-on établir qu’elle a entendu le témoin ?'
+
+function sources(a) {
+  return catalogue.filter((d) => d.commun || a.choix.includes(d.id))
+}
+
+function ficheVibe(a) {
+  const nom = a.nom
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  const titre = 'juge-' + (nom ? nom + '-' : '') + a.portrait
+  const description =
+    'Appliquer la méthode du cabinet ' +
+    titre +
+    ' à une affaire fictive de DGEMC sur demande explicite.'
+  const priorites = criteres.map((c, i) => '- ' + c + ' : ' + a.points[i] + '/5').join('\n')
+  const contenu = [
+    '# ' + a.nom,
+    'Utilise uniquement les pièces et les règles fournies pour cet exercice fictif. Si le dossier ou la question manque, demande-les. Indique les lacunes et discute une objection.',
+    '## Méthode du cabinet',
+    a.skill,
+    '## Priorités indicatives',
+    priorites,
+    'En A, examine seulement la culpabilité. En B, suppose la culpabilité établie indépendamment de A. Réserve la situation individuelle, les conséquences pour la peine et l’orientation (' +
+      a.orientation +
+      ') à B. Ne calcule jamais la culpabilité par addition.',
+    '## Bibliothèque de méthode',
+    sources(a)
+      .map((d) => '- [' + d.id + '] ' + d.texte)
+      .join('\n'),
+    'Distingue ces fiches des preuves et du droit. Cite les pièces et les fiches utilisées par leur identifiant. Termine par une conclusion motivée et indique ses limites.',
+  ].join('\n\n')
+  return { titre, description, contenu }
+}
+
+function exporter(a) {
+  const { titre, description, contenu } = ficheVibe(a)
+  return ['---', 'name: ' + titre, 'description: ' + description, '---', '', contenu].join('\n')
+}
+
+function avancer(ancien, b, autres) {
+  const a = { ...ancien }
+  const etape = b.etape
+  function exiger(ok, message) {
+    if (!ok) throw new Error(message)
+  }
+  function texte(valeur, max) {
+    exiger(
+      typeof valeur === 'string' && valeur.trim() && valeur.length <= max,
+      'Complétez les champs en respectant leur longueur.',
+    )
+    return valeur.trim()
+  }
+  exiger(
+    b.revision === (a.revision ?? 0),
+    'Travail modifié depuis un autre onglet. Rechargez la page.',
+  )
+  exiger(
+    Number.isInteger(etape) && etape >= 1 && etape <= 5 && etape <= (a.etape ?? 0) + 1,
+    'Étape indisponible',
+  )
+  if (etape === 1) {
+    a.nom = texte(b.nom, 25)
+    exiger(
+      !/[\r\n]/.test(a.nom) && Number.isInteger(b.portrait) && b.portrait >= 1 && b.portrait <= 15,
+      'Choisissez un portrait.',
+    )
+    exiger(
+      !autres.some((o) => o.portrait === b.portrait || o.nom.toLowerCase() === a.nom.toLowerCase()),
+      'Nom ou portrait déjà réservé.',
+    )
+    a.portrait = b.portrait
+  }
+  if (etape === 2) {
+    exiger(
+      Array.isArray(b.choix) &&
+        b.choix.length === 2 &&
+        new Set(b.choix).size === 2 &&
+        b.choix.every((id) => catalogue.some((d) => !d.commun && d.id === id)),
+      'Sélectionnez deux compléments différents.',
+    )
+    a.choix = b.choix
+    a.justification = texte(b.justification, 500)
+    a.initial ??= { choix: a.choix, justification: a.justification }
+  }
+  if (etape === 3) {
+    exiger(orientations.includes(b.orientation), 'Orientation inconnue')
+    a.points = b.points
+    a.orientation = b.orientation
+    a.methode = texte(b.methode, 500)
+    preparer(catalogue, a, essai, 3000)
+  }
+  if (etape === 4) a.skill = texte(b.skill, 1600)
+  if (etape === 5) {
+    const revision = texte(b.skill, 1600)
+    exiger(revision !== a.skill, 'Modifiez au moins une consigne après l’essai.')
+    a.essai = { v1: a.skill, observation: texte(b.observation, 500) }
+    a.skill = revision
+  } else delete a.essai
+  a.etape = etape
+  a.revision = b.revision + 1
+  return a
+}
+
+return { avancer, catalogue, sources, criteres, orientations, ficheVibe, exporter, essai } })()
 const $=id=>document.getElementById(id), demo=location.protocol==='file:'||location.hash==='#demo',token=location.hash.slice(1)
 let cases={
   "A": {
@@ -88,12 +303,330 @@ function group(){
  let g=G[0]
  return '<h2>Cabinet '+(g.id+1)+' · '+(p==='A'?'Culpabilité':'Peine')+'</h2><details><summary>Consulter les pièces et les règles</summary>'+dossier('A')+(p==='B'?dossier('B'):'')+'</details>'+(g.results[p]?card(g,true,true):'<form id="judge"><small>Votre agent • données fictives exclusivement</small><p>Définissez votre juge. Son profil sera conservé pour les deux phases.</p><label>Nom fictif du juge<input id="name" maxlength="25" required value="'+esc(g.name)+'"></label><label>Orientation pénale '+select('orientation',choices(orient),g.orientation)+'</label><p class="dim">La priorité pénale intervient en B. Évitez toute indication sur la peine dans vos règles de preuve.</p><label>Règles de lecture<textarea required id="rules" maxlength="1600" placeholder="Comment confronter la vidéo et le témoignage ? Quelle objection examiner ?">'+esc(g.instructions)+'</textarea></label><button class="on" '+(!r.open||!S.live||busy?'disabled':'')+'>'+(busy?'Délibération en cours…':!S.live?'API indisponible':r.open?'Interroger Mistral et déposer':'Dépôts fermés')+'</button></form>')
 }
+const jalons = ['Inscription', 'Bibliothèque', 'Méthode', 'Skill', 'Essai']
+let etapeChoisie = 0,
+  brouillon = null,
+  essaiDemo = null
+function portrait(n) {
+  const casque = [
+    'M15 37L8 8 30 18 45 5 60 18 82 8 75 37',
+    'M13 40Q0 11 45 4Q90 11 77 40',
+    'M12 40L17 14 36 14 45 1 54 14 73 14 78 40',
+    'M18 43L2 17 33 24 45 6 57 24 88 17 72 43',
+    'M12 36L8 5 45 20 82 5 78 36',
+  ][(n - 1) % 5]
+  const cuivre = ['#ff9c50', '#a5d1cb', '#ffe0a1'][Math.floor((n - 1) / 5)]
+  const masque = [
+    'M20 39L45 46 70 39 62 52 28 52Z',
+    'M18 39H72L60 49 45 45 30 49Z',
+    'M22 38L40 46 45 54 50 46 68 38 65 51 45 60 25 51Z',
+  ][n % 3]
+  return `<svg class="visage" viewBox="0 0 90 96" aria-hidden="true">
+ <circle cx="45" cy="45" r="39" fill="#123c40" stroke="${cuivre}"/>
+ <path fill="#345055" d="M1 95L11 81 32 72H58L79 81 89 95Z"/>
+ <path fill="${cuivre}" d="${casque}Z"/>
+ <path fill="#09262c" stroke="${cuivre}" stroke-width="2" d="M17 32L45 19 73 32 67 62 45 80 23 62Z"/>
+ <path fill="#467277" d="M45 21L70 33 64 61 45 76 54 50Z"/>
+ <path fill="${cuivre}" d="${masque}"/><path stroke="#ff863b" stroke-width="3" d="M38 65H52M45 25V33"/>
+ </svg>`
+}
+function segments(n) {
+  return (
+    '<div class="segments" aria-label="' +
+    n +
+    ' étapes sur 5">' +
+    jalons
+      .map((j, i) => '<i title="' + j + '" class="' + (i < n ? 'fait' : '') + '"></i>')
+      .join('') +
+    '</div>'
+  )
+}
+function tribunal() {
+  const inscrits = G.filter((g) => g.inscription || g.fiche)
+  return (
+    '<small>Constitution du tribunal</small><h2>' +
+    inscrits.length +
+    ' / ' +
+    G.length +
+    ' juges inscrits</h2><div class="grid panel">' +
+    G.map((g) => {
+      const a = g.inscription || g.fiche
+      const info = '<small>Cabinet ' + (g.id + 1) + '</small>'
+      return a
+        ? '<article>' +
+            portrait(a.portrait) +
+            info +
+            '<h3>' +
+            esc(a.nom) +
+            '</h3>' +
+            segments(a.etape) +
+            '<span>' +
+            a.etape +
+            '/5 · ' +
+            (a.etape === 5 ? 'Prêt à siéger' : jalons[a.etape]) +
+            '</span>' +
+            (admin ? btn('Consulter', 'fiche:' + g.id) : '') +
+            '</article>'
+        : '<article>' + info + '<p class="dim">En attente d’inscription</p></article>'
+    }).join('') +
+    '</div>'
+  )
+}
+function bilan(a) {
+  return (
+    '<h3>' +
+    esc(a.nom) +
+    '</h3>' +
+    segments(a.etape) +
+    (a.choix
+      ? '<p>' +
+        atelier
+          .sources(a)
+          .map((d) => d.titre)
+          .join(' · ') +
+        '</p><p>' +
+        esc(a.justification) +
+        '</p>'
+      : '') +
+    (a.points
+      ? '<p>' +
+        atelier.criteres.map((c, i) => c + ' ' + a.points[i]).join(' · ') +
+        '</p><p>' +
+        esc(a.methode) +
+        '</p>'
+      : '') +
+    (a.essai
+      ? '<details><summary>V1 et observation</summary><p>' +
+        esc(a.essai.v1) +
+        '</p><p>' +
+        esc(a.essai.observation) +
+        '</p></details>'
+      : '') +
+    (a.skill
+      ? '<details><summary>Skill ' +
+        (a.essai ? 'V2' : 'V1') +
+        '</summary><pre>' +
+        esc(atelier.exporter(a)) +
+        '</pre></details>'
+      : '')
+  )
+}
+function afficherAtelier(g) {
+  const a = g.fiche || { etape: 0, revision: 0 }
+  const k = g.locked ? 6 : etapeChoisie || a.etape + 1
+  const d = brouillon?.revision === a.revision && brouillon.etape === k ? brouillon : a
+  const champ = (id, t, val, max = 500) =>
+    '<label>' +
+    t +
+    '<textarea required maxlength="' +
+    max +
+    '" id="' +
+    id +
+    '">' +
+    esc(val) +
+    '</textarea></label>'
+  let corps = ''
+  if (k === 1)
+    corps =
+      '<h2>Qui va siéger ?</h2><label>Nom fictif du juge<input required id="nom" maxlength="25" autocomplete="off" value="' +
+      esc(d.nom) +
+      '"></label><small>Choisissez un portrait</small><div class="portraits">' +
+      Array.from({ length: 15 }, (_, i) => {
+        const n = i + 1,
+          pris = S.reserves?.includes(n)
+        return (
+          '<label><input type="radio" required name="portrait" value="' +
+          n +
+          '" ' +
+          (pris ? 'disabled' : d.portrait === n ? 'checked' : '') +
+          '>' +
+          portrait(n) +
+          (pris ? 'Pris' : String(n).padStart(2, '0')) +
+          '</label>'
+        )
+      }).join('') +
+      '</div>'
+  if (k === 2)
+    corps =
+      '<h2>Composer la bibliothèque</h2><details><summary>Les quatre fiches communes</summary>' +
+      atelier.catalogue
+        .filter((x) => x.commun)
+        .map((x) => '<p><b>' + x.titre + '</b> · ' + x.texte + '</p>')
+        .join('') +
+      '</details><p>Choisissez deux compléments. Lequel pourrait nuancer votre première hypothèse ?</p>' +
+      atelier.catalogue
+        .filter((x) => !x.commun)
+        .map(
+          (x) =>
+            '<label class="source"><input type="checkbox" name="choix" value="' +
+            x.id +
+            '" ' +
+            (d.choix?.includes(x.id) ? 'checked' : '') +
+            '><span><b>' +
+            x.titre +
+            '</b> · ' +
+            x.texte +
+            '</span></label>',
+        )
+        .join('') +
+      champ('justification', 'Pourquoi ces deux choix ?', d.justification)
+  if (k === 3)
+    corps =
+      '<h2>Répartir 13 points</h2><p>Chaque critère reçoit de 1 à 5 points. Ces priorités guident la lecture, elles ne calculent pas le verdict.</p>' +
+      atelier.criteres
+        .map(
+          (c, i) =>
+            '<label class="poids">' +
+            c +
+            select('points' + i, choices([1, 2, 3, 4, 5]), d.points?.[i] ?? 1) +
+            '</label>',
+        )
+        .join('') +
+      '<p><b id="reste" aria-live="polite"></b></p><label>Orientation pour la peine uniquement ' +
+      select('penale', choices(atelier.orientations), d.orientation) +
+      '</label>' +
+      champ('methode', 'Une priorité et un renoncement à justifier', d.methode)
+  if (k === 4)
+    corps =
+      '<h2>Écrire le Skill</h2><details><summary>Relire les priorités et les fiches</summary><p>' +
+      atelier.criteres.map((c, i) => c + ' ' + a.points[i] + '/5').join(' · ') +
+      '</p>' +
+      atelier
+        .sources(a)
+        .map((x) => '<p><b>' + x.titre + '</b> · ' + x.texte + '</p>')
+        .join('') +
+      '</details><p>Donnez une consigne vérifiable pour votre priorité. Précisez comment traiter une contradiction et motiver la décision.</p><p class="dim">' +
+      esc(a.methode) +
+      '</p>' +
+      champ(
+        'skill',
+        'Méthode du juge · V1',
+        d.skill ||
+          'Distinguer les faits des interprétations. Évaluer la fiabilité des pièces. Qualifier les faits selon les règles fournies. Examiner la responsabilité et discuter une objection avant de motiver la décision.',
+        1600,
+      )
+  if (k === 5)
+    corps =
+      '<h2>Mettre le juge à l’épreuve</h2><details><summary>Consulter le Skill complet</summary><pre>' +
+      esc(atelier.exporter(a)) +
+      '</pre></details><small>Essai en binôme · sans IA</small><p>' +
+      atelier.essai +
+      '</p><p>Un élève applique la V1 à voix haute. L’autre repère une ambiguïté ou une étape oubliée.</p><blockquote>' +
+      esc(a.skill) +
+      '</blockquote>' +
+      champ('observation', 'Quelle limite avez-vous observée ?', d.observation) +
+      champ('skill', 'Réécrivez une consigne · V2', d.skill, 1600)
+  if (k === 6 || g.locked)
+    corps =
+      (a.nom ? bilan(a) : '<p>Inscription fermée.</p>') +
+      (a.skill ? btn('Exporter SKILL.md', 'exportSkill') + btn('Utiliser dans Vibe', 'vibe') : '')
+  return (
+    '<form id="atelier" data-revision="' +
+    a.revision +
+    '" data-etape="' +
+    k +
+    '"><div class="row">' +
+    (a.portrait ? portrait(a.portrait) : '') +
+    '<small>Cabinet ' +
+    (g.id + 1) +
+    ' · ' +
+    esc(a.nom || 'Nouveau juge') +
+    '</small>' +
+    (essaiDemo ? btn('Quitter l’essai', 'quitter') : '') +
+    '</div>' +
+    segments(a.etape) +
+    (g.locked
+      ? ''
+      : '<nav>' +
+        jalons
+          .map((j, i) =>
+            i < a.etape && k !== i + 1
+              ? btn(j, 'retour:' + (i + 1))
+              : '<span class="' + (k === i + 1 ? 'lit' : 'dim') + '">' + j + '</span>',
+          )
+          .join('') +
+        '</nav>') +
+    corps +
+    (g.locked || k === 6
+      ? ''
+      : '<button class="on">' +
+        (k === 5 ? 'Prendre place au tribunal' : 'Valider et passer à l’étape suivante') +
+        '</button>') +
+    '</form>'
+  )
+}
+function lireEtape() {
+  const form = $('atelier')
+  const valeurs = new FormData(form)
+  const id = (champ) => $(champ)?.value
+  return {
+    action: 'avancer',
+    etape: +form.dataset.etape,
+    revision: G[0].fiche?.revision ?? 0,
+    nom: id('nom'),
+    portrait: +valeurs.get('portrait'),
+    choix: valeurs.getAll('choix'),
+    justification: id('justification'),
+    points: atelier.criteres.map((_, i) => +id('points' + i)),
+    orientation: id('penale'),
+    methode: id('methode'),
+    skill: id('skill'),
+    observation: id('observation'),
+  }
+}
+function actualiserPoints() {
+  if (!$('reste')) return
+  const n = 13 - lireEtape().points.reduce((a, b) => a + b, 0)
+  $('reste').textContent =
+    n === 0 ? '13 / 13 points attribués' : n > 0 ? n + ' à répartir' : -n + ' en trop'
+  $('atelier').querySelector('button.on').disabled = n !== 0
+}
+
+function montrerCabinet() {
+  const g = G[0]
+  if (
+    $('atelier') &&
+    $('atelier').dataset.revision === String(g.fiche?.revision ?? 0) &&
+    +$('atelier').dataset.etape <= 5 &&
+    !g.locked &&
+    !busy
+  )
+    brouillon = lireEtape()
+  let contenu = afficherAtelier(g)
+  if (!essaiDemo && g.fiche?.etape === 5 && (!etapeChoisie || g.locked)) {
+    contenu +=
+      '<form id="depot"><details><summary>Consulter les pièces et les règles</summary>' +
+      dossier('A') +
+      (p === 'B' ? dossier('B') : '') +
+      '</details>' +
+      (g.results[p]
+        ? card(g, true, true)
+        : '<button class="on" ' +
+          (!r.open || !S.live || busy ? 'disabled' : '') +
+          '>' +
+          (busy
+            ? 'Délibération en cours…'
+            : !S.live
+              ? 'API indisponible'
+              : r.open
+                ? 'Interroger Mistral et déposer'
+                : 'Dépôts fermés') +
+          '</button>') +
+      '</form>'
+  } else if (g.locked && !g.fiche) contenu = '<p>Atelier fermé. Contactez la régie.</p>'
+  return contenu
+}
 function render(){
  r=S.r;p=S.phase;G=S.groups;admin=S.role==='admin';screenMode=S.role==='screen'
- const home=r.page==='Accueil'&&(demo||screenMode)
+ const home=!essaiDemo&&r.page==='Accueil'&&(demo||screenMode)
  document.body.classList.toggle('home',home)
  $('mark').textContent=demo?'DÉMO • DONNÉES SIMULÉES':''
  let h='<header><span class="logo">VERDICT　 /　 DGEMC</span><span>'+(demo?'SIMULATION':admin?'RÉGIE PRIVÉE':screenMode?'AUDIENCE':'CABINET')+'　 •　 '+p+'　'+btn('⛶','full')+'</span></header>'
+ if(S.role==='group'&&S.atelier){
+  $('app').innerHTML=h+montrerCabinet()
+  actualiserPoints()
+  return
+ }
  if(S.role==='group'){
  // Conserver le formulaire actif, y compris le curseur, pendant les changements de régie.
  if ($('judge') && !G[0].locked && $('judge').dataset.phase===p) {
@@ -107,9 +640,10 @@ function render(){
  if($('judge')){$('judge').dataset.phase=p;if(prev&&!G[0].locked){$('name').value=prev[0];$('orientation').value=prev[1];$('rules').value=prev[2]}if(G[0].locked)for(let k of ['name','orientation','rules'])$(k).disabled=true}
  return
  }
- if(admin)h+=manage()
+ if(admin)h+=manage()+(S.atelier?btn('Tribunal','page:Atelier',r.page==='Atelier'):!S.calls&&!r.open&&!r.reveal&&p==='A'?btn('Activer l’atelier','activer'):'')
+ if(r.page==='Atelier' && screenMode){$('app').innerHTML=h+tribunal();return}
  if(!screenMode&&!home)h+='<nav>'+btn('Accueil','page:Accueil',r.page==='Accueil')+btn('Les pièces','page:Dossier',r.page==='Dossier')+(p==='B'?btn('Situation personnelle','page:B'):'')+btn('Audience','page:Audience',r.page==='Audience')+(demo?btn('A · Verdicts','phase:A',p==='A')+btn('B · Peines','phase:B',p==='B')+btn(r.reveal?'Remettre sous scellés':'Révéler','show'):'')+'</nav>'
- $('app').innerHTML=h+(home?'<section class="hero"><small>01　 /　 Les deux sacs du quai</small><h1>Verdict</h1><p>Une machine peut-elle rendre<br>une justice plus impartiale ?</p>'+(demo?btn('Ouvrir l’audience →','page:Audience',true)+' '+btn('Découvrir l’affaire','page:Dossier'):'')+'</section>':r.page==='Accueil'?'<h2>Ouverture de l’audience</h2><p>La projection affiche la couverture.</p>':r.page==='Dossier'?dossier(r.slide?'B':'A'):audience())
+ $('app').innerHTML=h+(r.page==='Atelier'?tribunal():home?'<section class="hero"><small>01　 /　 Les deux sacs du quai</small><h1>Verdict</h1><p>Une machine peut-elle rendre<br>une justice plus impartiale ?</p>'+(demo?btn('Ouvrir l’audience →','page:Audience',true)+' '+btn('Découvrir l’affaire','page:Dossier')+' '+btn('Essayer l’atelier','essayer'):'')+'</section>':r.page==='Accueil'?'<h2>Ouverture de l’audience</h2><p>La projection affiche la couverture.</p>':r.page==='Dossier'?dossier(r.slide?'B':'A'):audience())
 }
 function modal(h){$('pop').innerHTML=btn('Fermer ×','close')+h;$('pop').showModal()}
 function sample(){
@@ -152,23 +686,60 @@ async function send(b={}){
  const stamp=JSON.stringify(data)
  if(current===seq&&(stamp!==last||b.action)){
  if(admin && (data.project!==S.project || data.phase!==p))$('pop').close()
+ if(b.action==='avancer'){brouillon=null;etapeChoisie=0;scrollTo(0,0)}
  S=data;cases=S.cases;last=stamp;render();if(screenMode){$('pop').close();scrollTo(0,0)}}
  }catch(e){msg(e.message);if(!S)$('app').textContent='Accès indisponible. Vérifiez votre lien.'}finally{pending--}
 }
 function compare(view=r.view,filter=r.filter,pair=r.pair){send({action:'compare',view,filter,pair})}
 document.onchange=e=>{
+ if(e.target.id.startsWith("points"))actualiserPoints()
  if(e.target.id==='critere')compare('Critère',e.target.value)
  if(e.target.id.startsWith('juge')){let pair=[+$('juge0').value,+$('juge1').value];if(pair[0]===pair[1]){pair.reverse();pair[e.target.id==='juge0'?1:0]=r.pair[e.target.id==='juge0'?0:1]}compare('Binôme',r.filter,pair)}
 }
 document.onsubmit=async e=>{
- e.preventDefault();if(busy||!confirm('Transmettre ces règles à Mistral et déposer la réponse ?'))return
- const b={action:'judge',phase:p,name:$('name').value,instructions:$('rules').value,orientation:$('orientation').value}
+ e.preventDefault()
+ if(busy)return
+ if(e.target.id==='atelier'){
+  const b=lireEtape()
+  if(b.etape<=(G[0].fiche?.etape||0) && !confirm('Revalider cette étape et reprendre les suivantes ?'))return
+  busy=true
+  try{
+   if(essaiDemo){
+    G[0].fiche=atelier.avancer(G[0].fiche,b,[])
+    etapeChoisie=0;brouillon=null;render();scrollTo(0,0)
+   }else await send(b)
+  }catch(err){msg(err.message)}finally{busy=false}
+  return
+ }
+ if(!confirm('Transmettre ces règles à Mistral et déposer la réponse ?'))return
+ const b=S.atelier?{action:'judge',phase:p}:{action:'judge',phase:p,name:$('name').value,instructions:$('rules').value,orientation:$('orientation').value}
  busy=true;render();await send(b);busy=false;if(!expired)render()
 }
 const link=t=>location.origin+location.pathname+'#'+t
 document.onclick=e=>{
  const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return
  const [k,v]=a.split(':')
+ if(k==='essayer'){
+  essaiDemo=S
+  S={role:'group',atelier:true,phase:'A',r:{page:'Atelier'},groups:[{id:0,results:{}}]}
+  render();return
+ }
+ if(k==='quitter'){S=essaiDemo;essaiDemo=null;etapeChoisie=0;brouillon=null;render();return}
+ if(k==='activer'&&confirm('Activer les cinq étapes pour cette classe ? Les cabinets devront terminer l’atelier avant de déposer.'))send({action:'atelier'})
+ if(k==='fiche')modal(bilan(G[+v].fiche))
+ if(k==='retour'&&!busy){etapeChoisie=+v;render();scrollTo(0,0)}
+ if(k==='vibe'){
+  const f=atelier.ficheVibe(G[0].fiche)
+  modal('<h2>Créer le Skill dans Vibe Work</h2><p>Dans Contexte → Skills → New Skill, recopiez ces trois champs. Cliquez dans chaque zone pour sélectionner son contenu.</p>'+
+   [['Title',f.titre],['Description',f.description],['SKILL.md',f.contenu]].map(([titre,texte],i)=>
+   '<label>'+titre+'<textarea readonly style="height:'+[3,6,12][i]+'em" onclick="this.select()">'+esc(texte)+'</textarea></label>').join('')+
+   '<p>Choisissez Create Skill. Dans une nouvelle conversation, tapez / et sélectionnez votre juge. Ajoutez le cas fictif et la question. Les six fiches sont incluses. Aucune synchronisation automatique.</p>')
+ }
+ if(k==='exportSkill'){
+  const lien=document.createElement('a')
+  lien.href=URL.createObjectURL(new Blob([atelier.exporter(G[0].fiche)],{type:'text/markdown;charset=utf-8'}))
+  lien.download='SKILL.md';lien.click();setTimeout(()=>URL.revokeObjectURL(lien.href),2000)
+ }
  if(k==='close')$('pop').close()
  if(k==='full')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>msg('Utiliser F11'))
  if(k==='screen')window.open(link(S.project),'_blank','noopener')
