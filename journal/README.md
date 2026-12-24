@@ -9,6 +9,7 @@ Comment faire travailler des élèves de terminale sur l’impartialité d’un 
 | 23–24 décembre 2026 | [01 · Du tribunal projeté au juge construit par les élèves](01-tribunal.md) | Dévoiler les décisions, isoler une question, discuter les limites d’un 5/5 |
 | 24 décembre 2026 | [02 · Peut-on avancer sans serveur loué ?](02-repetition.md) | Filmer un détour dans l’interface qui risque de coûter un brouillon |
 | 24 décembre 2026 | [03 · Le bouton qui permettait de ne rien écrire](03-syllogisme.md) | Montrer comment une objection du professeur a changé la proposition de l’IA |
+| 24 décembre 2026 | [04 · Et si la meilleure réponse était absente des trois options de l’IA ?](04-dialogue-enseignant-ia.md) | Faire voter les collègues puis montrer comment le professeur a combiné deux pistes |
 
 **Pour une première vidéo entre collègues**, commencer par le troisième épisode. Montrer le bouton de validation avant de parler d’IA. Poser la question « Quelle opération intellectuelle l’élève vient-il d’effectuer ? » et laisser quelques secondes pour répondre.
 
