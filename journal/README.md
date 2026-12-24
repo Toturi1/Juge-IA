@@ -1,0 +1,21 @@
+# Dans les coulisses de VERDICT
+
+Comment faire travailler des élèves de terminale sur l’impartialité d’un juge IA, tout en leur laissant la responsabilité du raisonnement juridique ? Ce carnet suit la fabrication de l’atelier, y compris les pistes abandonnées et les questions encore sans réponse.
+
+## Carnet de bord
+
+| Date | Épisode | Matière pour un article ou une vidéo |
+| --- | --- | --- |
+| 23–24 décembre 2026 | [01 · Du tribunal projeté au juge construit par les élèves](01-tribunal.md) | Dévoiler les décisions, isoler une question, discuter les limites d’un 5/5 |
+| 24 décembre 2026 | [02 · Peut-on avancer sans serveur loué ?](02-repetition.md) | Filmer un détour dans l’interface qui risque de coûter un brouillon |
+| 24 décembre 2026 | [03 · Le bouton qui permettait de ne rien écrire](03-syllogisme.md) | Montrer comment une objection du professeur a changé la proposition de l’IA |
+
+**Pour une première vidéo entre collègues**, commencer par le troisième épisode. Montrer le bouton de validation avant de parler d’IA. Poser la question « Quelle opération intellectuelle l’élève vient-il d’effectuer ? » et laisser quelques secondes pour répondre.
+
+## Comment lire et poursuivre ce carnet
+
+Les dates des premiers épisodes suivent Git. Le premier reconstitue des étapes antérieures à partir du dépôt. Les suivants s’appuient aussi sur les échanges de reprise. Les formulations destinées au tournage sont des propositions. Aucune réaction d’élève n’est déduite d’un test automatisé.
+
+Le [contexte](../contexte/decisions-prises.md) donne les choix en vigueur. Le journal conserve leur histoire. Quand une hypothèse change, ajouter une suite datée et relier les épisodes. Pour la prochaine entrée, reprendre le [modèle](modele.md).
+
+**Prochaine enquête proposée** — À quel moment un groupe risque-t-il de prendre une fiche de méthode pour une règle de droit ? Préparer trois extraits fictifs et demander à un collègue de montrer lequel dit ce qui s’est passé, lequel énonce la règle et lequel aide à lire une pièce. Recueillir les hésitations avant de modifier la bibliothèque.

@@ -8,6 +8,14 @@ Après un arbitrage ou une évolution significative, actualiser la fiche concern
 
 Lire README.md, LISEZ-MOI.md et les documents de docs/. Vérifier git status et respecter les modifications locales. Lire le code réel pour trancher toute ambiguïté entre une intention et une fonction livrée. Communiquer en français.
 
+## Tenir le journal de conception
+
+À la reprise, consulter le [sommaire du journal](journal/README.md) et la dernière entrée. Au fil des échanges significatifs, y compris une discussion pédagogique sans changement de code, compléter l’épisode en cours ou créer une entrée datée à partir du [modèle](journal/modele.md). Actualiser le sommaire avant de clore la tâche. Regrouper les échanges sur une même question et conserver les arbitrages antérieurs en cas de revirement.
+
+Restituer les propositions et objections de chacun, les difficultés, les essais infructueux, les décisions et leurs limites. Prévoir un angle pour les collègues et une scène à filmer. Distinguer hypothèse, simulation et observation en classe. Citer les fichiers ou commits disponibles. Signaler les reconstitutions et les lacunes. Paraphraser les échanges sans copier de conversation brute, de données identifiantes, de secrets ni de travaux d’élèves.
+
+Versionner ces notes avec le travail correspondant ou dans un commit documentaire si le journal seul évolue. Respecter toute demande de lecture seule. Aucun push ni diffusion externe sans validation explicite.
+
 ## Synchronisation Git à chaque session Codex
 
 **Au début de chaque conversation de développement et avant de reprendre un chantier**
