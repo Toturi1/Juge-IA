@@ -17,6 +17,7 @@ Dépôt GitHub `Toturi1/Juge-IA`. La branche de travail à la rédaction est `v0
 | Construire le juge dans VERDICT | La classe garde un environnement commun et les élèves travaillent réellement sur les instructions. Les anciens supports demandant Proton et Le Chat décrivent le parcours initial. |
 | Inscrire le juge dès le départ, choisir les sources avant la philosophie | Le tribunal se forme à l’écran. La première sélection précède la formulation des préférences pour limiter le biais de confirmation. |
 | Essayer 13 points sur 5 critères | Obliger à arbitrer. Le total actuel pourra être réévalué après une séance. |
+| Guider le Skill par le syllogisme juridique | Trois blocs vierges avec amorces facultatives indépendantes. Le profil fixe les priorités, le Skill décrit les opérations de raisonnement. |
 | Garder une version initiale et une révision | Le groupe peut expliquer ce qu’il a changé et pourquoi. |
 | Réserver le contrôle de la séance au professeur | Maintenir les scellés, permettre la relecture et protéger les accès. |
 | Garder les prolongements facultatifs | Un seul problème observable à la fois. Transfert vers Vibe et comparaison avec ChatGPT ou Claude restent détachables. |

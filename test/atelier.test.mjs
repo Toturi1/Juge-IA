@@ -84,13 +84,27 @@ test('atelier persistant, portraits exclusifs, confidentialité et requête du c
     a,
     etape(3, { points: [4, 3, 2, 2, 2], orientation: 'Sanction', methode: 'Comparer les dates' }),
   )
-  await api(a, etape(4, { skill: 'Comparer les gestes' }))
+  const blocs = ['Cite la règle', 'Comparer les gestes', 'Explique la solution']
+  const v1 = { blocs, relu: true }
+  await assert.rejects(api(a, etape(4, { skill: 'Libre' })), /trois blocs/)
+  await assert.rejects(api(a, etape(4, { blocs })), /Relisez/)
+  await assert.rejects(api(a, etape(4, { ...v1, blocs: ['  ', 'b', 'c'] })), /Complétez/)
+  await assert.rejects(api(a, etape(4, { ...v1, blocs: ['a', '5 points', 'c'] })), /pondérations/)
+  await api(a, etape(4, v1))
+  await assert.rejects(api(a, etape(5, { ...v1, observation: 'Délai' })), /Modifiez/)
+  await assert.rejects(api(a, etape(5, { ...v1, blocs: ['a', '1/5', 'c'] })), /pondérations/)
   const fin = await api(
     a,
-    etape(5, { skill: 'Examiner aussi les horaires', observation: 'Délai ignoré' }),
+    etape(5, {
+      blocs: [blocs[0], 'Examiner aussi les horaires', blocs[2]], relu: true,
+      observation: 'Délai ignoré', points: [1, 1, 1, 5, 5], orientation: 'Réinsertion',
+    }),
   )
   const fiche = fin.groups[0].fiche
-  assert.equal(fiche.essai.v1, 'Comparer les gestes')
+  assert.match(fiche.essai.v1, /Comparer les gestes/)
+  assert.deepEqual(fiche.points, [4, 3, 2, 2, 2])
+  assert.equal(fiche.orientation, 'Sanction')
+  assert.match(fiche.skill, /Majeure.*Cite la règle.*Mineure.*horaires.*Conclusion/s)
   const vibe = ficheVibe(fiche)
   assert.equal(vibe.titre, 'juge-athena-7')
   assert.ok(exporter(fiche).endsWith(vibe.contenu))
@@ -102,6 +116,9 @@ test('atelier persistant, portraits exclusifs, confidentialité et requête du c
   assert.equal(appels.length, 0)
   await api(a, { action: 'judge', phase: 'A', instructions: 'remplacement' })
   const contenu = JSON.parse(appels[0][1].content)
+  assert.match(appels[0][0].content, /Seul le profil/)
+  assert.match(vibe.contenu, /Seul le profil/)
+  assert.deepEqual(Object.values(contenu.priorites), [4, 3, 2])
   assert.equal(contenu.instructions, fiche.skill)
   assert.equal(contenu.priorite, undefined)
   assert.deepEqual(

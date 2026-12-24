@@ -23,7 +23,7 @@ export function genererDemo() {
       () =>
         'const atelier = (()=>{\n' +
         atelier.replace(/^export /gm, '') +
-        '\nreturn { avancer, catalogue, sources, criteres, orientations, ficheVibe, exporter, essai } })()',
+        '\nreturn { avancer, blocs, catalogue, sources, criteres, orientations, ficheVibe, exporter, essai } })()',
     )
     .replaceAll('url(statue.png)', () => 'url(data:image/png;base64,' + image + ')')
     .replace(marqueur, () => dossier.replaceAll('<', '\\u003c'))

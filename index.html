@@ -29,7 +29,10 @@ body:not(.home) h2{margin:.17em 0;font-size:4.7vh}
 #atelier{max-width:860px;overflow-wrap:anywhere}
 #atelier nav{font-size:.85em;justify-content:space-between}
 #atelier textarea{height:5em}
-#atelier #skill{height:10em}
+#atelier .bloc{margin:1em 0;border-top:1px solid var(--b)}
+#atelier .bloc textarea{font:1rem/1.4 system-ui;height:6em;letter-spacing:normal}
+#atelier .bloc details{padding:.45em .75em}
+#atelier .bloc summary{cursor:pointer}
 #atelier pre,dialog pre{white-space:pre-wrap;font-size:.88em}
 .visage{width:65px;vertical-align:middle;max-width:100%}
 .portraits{display:grid;grid-template-columns:repeat(5,1fr);gap:.45em;margin:.6em 0 1em}
@@ -278,36 +281,40 @@ function afficherAtelier(g) {
       select('penale', choices(atelier.orientations), d.orientation) +
       '</label>' +
       champ('methode', 'Une priorité et un renoncement à justifier', d.methode)
-  if (k === 4)
-    corps =
-      '<h2>Écrire les consignes du juge (Skill)</h2><details><summary>Relire les priorités et les fiches</summary><p>' +
+  if (k === 4 || k === 5) {
+    if (k === 4) {
+      corps = '<h2>Écrire les consignes du juge · V1</h2>' +
+        '<p>Écrivez au juge à l’impératif. Votre Skill doit fonctionner pour plusieurs affaires. Chaque bloc propose une aide facultative.</p>' +
+        '<details><summary>Relire les fiches de méthode</summary>' +
+        atelier.sources(a).map(x => '<p><b>' + x.titre + '</b> · ' + x.texte + '</p>').join('') +
+        '</details>'
+    } else {
+      corps = '<h2>Mettre le juge à l’épreuve · V2</h2><small>Essai en binôme · sans IA</small><p>' +
+        atelier.essai +
+        '</p><p>Un élève applique la V1 à voix haute. L’autre repère une limite. Modifiez ensuite au moins une consigne.</p><pre>' +
+        esc(a.essai?.v1 ?? a.skill) + '</pre>' +
+        '<details><summary>Consulter le Skill complet enregistré</summary><pre>' +
+        esc(atelier.exporter(a)) + '</pre></details>' +
+        champ('observation', 'Quelle limite avez-vous observée ?', d.observation ?? a.essai?.observation)
+    }
+    if (!a.blocs && a.skill)
+      corps += '<details><summary>Ancienne rédaction à répartir entre les blocs</summary><pre>' + esc(a.skill) + '</pre></details>'
+    corps += '<h3>Votre profil · 13 points</h3><p>' +
       atelier.criteres.map((c, i) => c + ' ' + a.points[i] + '/5').join(' · ') +
-      '</p>' +
-      atelier
-        .sources(a)
-        .map((x) => '<p><b>' + x.titre + '</b> · ' + x.texte + '</p>')
-        .join('') +
-      '</details><p>Donnez une consigne vérifiable pour votre priorité. Précisez comment traiter une contradiction et motiver la décision.</p><p class="dim">' +
-      esc(a.methode) +
-      '</p>' +
-      champ(
-        'skill',
-        'Méthode du juge · V1',
-        d.skill ??
-          'Distinguer les faits des interprétations. Évaluer la fiabilité des pièces. Qualifier les faits selon les règles fournies. Examiner la responsabilité et discuter une objection avant de motiver la décision.',
-        1600,
-      )
-  if (k === 5)
-    corps =
-      '<h2>Mettre le juge à l’épreuve</h2><details><summary>Consulter le Skill complet</summary><pre>' +
-      esc(atelier.exporter(a)) +
-      '</pre></details><small>Essai en binôme · sans IA</small><p>' +
-      atelier.essai +
-      '</p><p>Un élève applique la V1 à voix haute. L’autre repère une ambiguïté ou une étape oubliée.</p><blockquote>' +
-      esc(a.skill) +
-      '</blockquote>' +
-      champ('observation', 'Quelle limite avez-vous observée ?', d.observation) +
-      champ('skill', 'Modifiez une consigne dans le texte ci-dessous. Gardez les autres · V2', d.skill, 1600)
+      '</p><p>Les deux derniers critères et l’orientation « ' + esc(a.orientation) +
+      ' » concernent uniquement la peine. Gardez vos priorités. Décrivez comment raisonner sans classer les preuves ni imposer de décision.</p>' +
+      '<details><summary>Relire votre priorité et votre renoncement</summary><p>' +
+      esc(a.methode) + '</p></details>' +
+      atelier.blocs.map((bloc, i) =>
+        '<section class="bloc"><h3>' + (i + 1) + '. ' + bloc.titre + '</h3><p>' +
+        bloc.question + '</p><details><summary>Besoin d’une amorce ?</summary><p>' +
+        bloc.aide + '</p></details>' +
+        champ('bloc' + i, 'Votre consigne', d.blocs?.[i]) + '</section>'
+      ).join('') +
+      '<label class="source"><input type="checkbox" required id="relu" ' +
+      (d.relu ? 'checked' : '') +
+      '><span>Nous avons vérifié que nos trois consignes respectent le profil et laissent la décision ouverte.</span></label>'
+  }
   if (k === 6 || g.locked)
     corps =
       (a.nom ? bilan(a) : '<p>Inscription fermée.</p>') +
@@ -365,7 +372,8 @@ function lireEtape() {
     points: atelier.criteres.map((_, i) => +id('points' + i)),
     orientation: id('penale'),
     methode: id('methode'),
-    skill: id('skill'),
+    blocs: atelier.blocs.map((_, i) => id('bloc' + i)),
+    relu: $('relu')?.checked,
     observation: id('observation'),
   }
 }
@@ -496,6 +504,9 @@ async function send(b={}){
  }catch(e){msg(e.message);if(!S)$('app').textContent='Accès indisponible. Vérifiez votre lien.'}finally{pending--}
 }
 function compare(view=r.view,filter=r.filter,pair=r.pair){send({action:'compare',view,filter,pair})}
+document.addEventListener('input', e => {
+  if (e.target.closest('#atelier .bloc')) $('relu').checked = false
+})
 document.onchange=e=>{
  if(e.target.name==='choix')actualiserSelection()
  if(e.target.id.startsWith("points"))actualiserPoints()

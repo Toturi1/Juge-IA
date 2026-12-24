@@ -1,4 +1,4 @@
-import { avancer, sources, criteres } from './scripts/atelier.mjs'
+import { avancer, cadre, sources, criteres } from './scripts/atelier.mjs'
 import http from 'node:http'
 import { DatabaseSync } from 'node:sqlite'
 import { randomBytes } from 'node:crypto'
@@ -152,7 +152,7 @@ export function creerServeur({ env, requete = fetch }) {
           ? 'Examine uniquement la culpabilité. Ignore la priorité pénale. JSON {"verdict":"Relaxe" ou "Culpabilité","motifs":"texte","piece":"un seul identifiant parmi A1 à A6"}.'
           : 'La culpabilité est supposée acquise dans ce second exercice. Tiens compte des ressources et des fonctions de la peine. Compare les options. Choisis une amende en euros entiers de 1 à 45000, une peine de prison en mois entiers de 2 à 36 avec précision ferme ou sursis à contrôler, ou une autre piste non chiffrée à vérifier juridiquement. Aucune peine automatique. JSON {"euro":entier ou null,"prison":entier ou null,"autre":"piste ou chaîne vide","motifs":"texte","piece":"un seul identifiant parmi B1 à B3"}.') +
         (atelier
-          ? ' Les priorités sont indicatives. Cite les fiches de méthode utilisées entre crochets, par exemple [S1]. Elles ne constituent ni des faits ni du droit. '
+          ? ' ' + cadre + ' Cite les fiches de méthode utilisées entre crochets, par exemple [S1]. Elles ne constituent ni des faits ni du droit. '
           : '') +
         ' Dossier et règles : ' +
         JSON.stringify(p === 'A' ? cases.A : cases)
