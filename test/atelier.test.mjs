@@ -116,6 +116,10 @@ test('atelier persistant, portraits exclusifs, confidentialité et requête du c
   assert.equal(appels.length, 0)
   await api(a, { action: 'judge', phase: 'A', instructions: 'remplacement' })
   const contenu = JSON.parse(appels[0][1].content)
+  // Le cabinet a choisi V et H. A3 reste dans le dossier même sans la fiche T.
+  assert.match(appels[0][0].content, /A3 · Témoignage/)
+  assert.ok(!contenu.sources.some(fiche => fiche.id === 'T'))
+  assert.doesNotMatch(JSON.stringify(appels[0]), /Concours photo fictif/)
   assert.match(appels[0][0].content, /Seul le profil/)
   assert.match(vibe.contenu, /Seul le profil/)
   assert.deepEqual(Object.values(contenu.priorites), [4, 3, 2])

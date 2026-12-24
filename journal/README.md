@@ -10,6 +10,7 @@ Comment faire travailler des élèves de terminale sur l’impartialité d’un 
 | 24 décembre 2026 | [02 · Peut-on avancer sans serveur loué ?](02-repetition.md) | Filmer un détour dans l’interface qui risque de coûter un brouillon |
 | 24 décembre 2026 | [03 · Le bouton qui permettait de ne rien écrire](03-syllogisme.md) | Montrer comment une objection du professeur a changé la proposition de l’IA |
 | 24 décembre 2026 | [04 · Et si la meilleure réponse était absente des trois options de l’IA ?](04-dialogue-enseignant-ia.md) | Faire voter les collègues puis montrer comment le professeur a combiné deux pistes |
+| 24 décembre 2026 | [05 · Que choisit-on dans la bibliothèque ?](05-bibliotheque.md) | Faire classer trois extraits puis retirer le reçu pour discuter du doute |
 
 **Pour une première vidéo entre collègues**, commencer par le troisième épisode. Montrer le bouton de validation avant de parler d’IA. Poser la question « Quelle opération intellectuelle l’élève vient-il d’effectuer ? » et laisser quelques secondes pour répondre.
 
@@ -19,4 +20,4 @@ Les dates des premiers épisodes suivent Git. Le premier reconstitue des étapes
 
 Le [contexte](../contexte/decisions-prises.md) donne les choix en vigueur. Le journal conserve leur histoire. Quand une hypothèse change, ajouter une suite datée et relier les épisodes. Pour la prochaine entrée, reprendre le [modèle](modele.md).
 
-**Prochaine enquête proposée** — À quel moment un groupe risque-t-il de prendre une fiche de méthode pour une règle de droit ? Préparer trois extraits fictifs et demander à un collègue de montrer lequel dit ce qui s’est passé, lequel énonce la règle et lequel aide à lire une pièce. Recueillir les hésitations avant de modifier la bibliothèque.
+**Prochaine enquête proposée** — Faire essayer le tri de l’[épisode 05](05-bibliotheque.md) à un collègue. Relever les hésitations avant d’ouvrir le corrigé et vérifier si la distinction se transfère au dossier de l’audience.

@@ -448,6 +448,27 @@ function bilan(a) {
       : '')
   )
 }
+function reperesBibliotheque() {
+  return `<p>Les <b>pièces</b> renseignent sur les faits. La <b>règle de droit</b> indique les conditions à vérifier. Ces éléments du dossier sont communs à tous les cabinets.</p>
+    <p>Vous choisissez des <b>fiches de méthode</b> pour guider l’examen des pièces.</p>
+    <details id="tri">
+      <summary>À deux · Distinguer trois extraits (facultatif)</summary>
+      <p>Concours photo fictif. La photo est-elle arrivée à temps ? Repérez la pièce, la règle du concours et le conseil de méthode. Justifiez vos choix à voix haute.</p>
+      <ol>
+        <li>Le reçu du serveur indique « Photo reçue à 18 h 02 ».</li>
+        <li>Distinguez l’heure d’envoi de l’heure de réception.</li>
+        <li>Le règlement du concours exige une réception avant 18 h.</li>
+      </ol>
+      <details>
+        <summary>Comparer avec le corrigé</summary>
+        <p><b>1 · Pièce.</b> Le reçu donne un indice sur l’heure de réception.</p>
+        <p><b>2 · Méthode.</b> Le conseil aide à lire les horaires. Il ne fixe aucun délai.</p>
+        <p><b>3 · Règle fictive.</b> Le règlement fixe le délai et précise quelle heure compte. Dans l’affaire, cherchez la règle de droit dans la synthèse fournie.</p>
+        <p>Si le reçu est fiable, la photo est arrivée trop tard. Que pourrait-on conclure avec la seule heure d’envoi ?</p>
+      </details>
+    </details>`
+}
+
 function afficherAtelier(g) {
   const a = g.fiche || { etape: 0, revision: 0 }
   const k = g.locked ? 6 : etapeChoisie || a.etape + 1
@@ -485,12 +506,14 @@ function afficherAtelier(g) {
       '</div>'
   if (k === 2)
     corps =
-      '<h2>Composer la bibliothèque</h2><details><summary>Les quatre fiches communes</summary>' +
+      '<h2>Composer la bibliothèque de méthode</h2>' +
+      reperesBibliotheque() +
+      '<details><summary>Les quatre fiches communes</summary>' +
       atelier.catalogue
         .filter((x) => x.commun)
         .map((x) => '<p><b>' + x.titre + '</b> · ' + x.texte + '</p>')
         .join('') +
-      '</details><p>Avant de choisir, formulez ensemble une question sur les faits à vérifier. Choisissez deux compléments. Lequel pourrait vous faire changer d’avis ?</p>' +
+      '</details><h3>Choisissez deux compléments</h3><p>Formulez d’abord une question sur les faits à vérifier. Quelle fiche pourrait vous faire changer d’avis ?</p>' +
       atelier.catalogue
         .filter((x) => !x.commun)
         .map(
@@ -507,7 +530,7 @@ function afficherAtelier(g) {
         )
         .join('') +
       '<p id="selection" role="status"></p>' +
-      champ('justification', 'Pourquoi ces deux choix ?', d.justification)
+      champ('justification', 'Que vérifier avec chaque fiche ? Laquelle pourrait nuancer votre hypothèse ?', d.justification)
   if (k === 3)
     corps =
       '<h2>Répartir 13 points</h2><p>Chaque critère reçoit de 1 à 5 points. Ces priorités guident la lecture, elles ne calculent pas le verdict.</p>' +
