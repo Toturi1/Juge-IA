@@ -15,3 +15,9 @@ Reste à distinguer les consignes générales du juge et les documents propres a
 Le professeur tranche pour le premier essai. Son argument décisif tient à la manière dont les élèves se représentent leur activité. Dans un jeu de rôle, le groupe crée son personnage avant de commencer l’aventure. De même, il lui paraît plus naturel de terminer le juge en une fois, de s’accorder sur sa création puis de découvrir ensemble ce qui lui sera soumis.
 
 Le premier seuil collectif réunit donc identité, caractéristiques et consignes éprouvées sur un cas indépendant. Le groupe passe ensuite aux faits, à la qualification puis au corpus. À la différence du débat initial sur les biais, cette décision repose sur la lisibilité du parcours. Le professeur se réserve de la réviser à l’usage. La prochaine répétition permettra notamment d’observer si les groupes savent justifier leurs points avant de connaître l’affaire. L’application suit encore l’ordre antérieur.
+
+## Rectification du 25 décembre 2026 · Le personnage et sa procédure
+
+En reprenant l’analogie du jeu de rôle, Codex avait inclus le Skill dans la création du personnage. Le professeur précise ce qu’il entend par créer le juge. Le groupe décide d’abord qui est son juge et comment se répartissent ses caractéristiques. La validation collective de ce profil suffit pour découvrir les faits.
+
+Le professeur réserve à la fin la question de la procédure. Les élèves ont alors qualifié les faits, confronté leur hypothèse au droit et constitué leur corpus. Ils rédigent le Skill juste avant le verdict. L’essai et la révision accompagnent cette rédaction. La distinction déjà posée entre priorités et méthode prend ainsi une forme concrète dans le calendrier du groupe. Cette précision remplace l’ordre décrit dans la section précédente.

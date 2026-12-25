@@ -32,16 +32,17 @@ Les trois vues actuelles sont Assemblée, Critère et Binôme. Les idées de gre
 
 ## Déverrouillage du corpus · principe retenu, à développer
 
-Dans le parcours retenu, la validation collective du juge ouvre les pièces de l’affaire principale. Le corpus de l’affaire et les pistes qui révèlent sa qualification restent fermés jusqu’à validation d’une première hypothèse motivée. Conserver cette formulation avant toute révélation pour la comparer à la révision. Une hypothèse contestable peut être recevable si elle est argumentée.
+Dans le parcours retenu, la validation collective du profil ouvre les pièces de l’affaire principale. Le corpus de l’affaire et les pistes qui révèlent sa qualification restent fermés jusqu’à validation d’une première hypothèse motivée. Conserver cette formulation avant toute révélation pour la comparer à la révision. Une hypothèse contestable peut être recevable si elle est argumentée.
 
 **Arbitrage provisoire du 25 décembre 2026.** Le professeur choisit pour chaque transition préparatoire si le cabinet valide seul ou attend un visa en régie. L’autorisation concerne le cabinet demandeur. La projection collective indique la progression sans dévoiler les choix. Une ouverture sobre des scellés peut matérialiser la transition.
 
 | Dossier accessible | Condition de passage |
 | --- | --- |
-| Construction du juge | Choisir le nom, le portrait, les 13 points et l’orientation. Rédiger le Skill général, le tester sur un cas indépendant, le réviser et valider collectivement le juge. |
+| Profil du juge | Valider ensemble le nom, le portrait, les caractéristiques, la répartition des 13 points et l’orientation. |
 | Instruction, pièces seules | Déposer une qualification motivée avant toute référence |
 | Corpus législatif | Justifier les textes retenus et confirmer ou réviser la qualification |
 | Bibliothèque complémentaire | Constituer le corpus avec les aides au choix. La recherche libre reste facultative |
+| Procédure du juge | Après le corpus, rédiger le Skill, le tester sur un cas indépendant et le réviser avant le verdict. |
 | Audience | Ouverture collective réservée au professeur |
 
 Ces moments décrivent la progression cible. Les cinq segments actuels de l’atelier vont de l’inscription à l’essai. Leur présentation future reste à préciser.

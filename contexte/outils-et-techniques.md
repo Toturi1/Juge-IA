@@ -8,7 +8,7 @@ Suivre [AGENTS.md](../AGENTS.md). Utiliser Git en ligne de commande, hors dossie
 
 Décision provisoire du 25 décembre 2026. Voir les [conditions de passage](decision-de-structure.md). Dans la version actuelle, les références figurent dans le HTML et la synthèse accompagne les pièces A, y compris dans la réponse de démonstration. Les scellés des décisions existent déjà. La restriction d’accès aux textes avant qualification reste à construire.
 
-Ordre cible du premier essai. Avant validation collective du juge, garder les pièces de l’affaire principale hors des réponses au cabinet. Seul le mini-cas indépendant sert à l’entraînement. Dissocier le Skill général des documents choisis plus tard. Après validation du juge, ouvrir les pièces seules. Après validation de la qualification, ouvrir les références. Vérifier ces deux seuils séparément.
+Ordre cible du premier essai. Avant validation collective du profil, garder les pièces de l’affaire principale hors des réponses au cabinet. Après validation du profil, ouvrir les pièces seules. Après validation de la qualification, ouvrir les références. Réserver la rédaction du Skill et son essai à la fin du parcours documentaire. Vérifier que la validation du profil ne requiert aucun Skill et que le dépôt au juge exige la procédure révisée sans modifier les points.
 
 Pour la classe, conserver côté serveur le mode choisi par transition et les validations par cabinet. Vérifier les droits avant toute lecture ou ouverture. Une demande en attente ne vaut pas visa. Tester deux cabinets à des étapes différentes, les accès directs, la projection, le redémarrage et la conservation de la qualification initiale. La démo autonome pourra simuler cette séquence sans garantir la confidentialité des données embarquées.
 

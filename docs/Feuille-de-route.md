@@ -26,7 +26,7 @@ Critère de sortie — deux postes et une projection effectuent les deux phases 
 
 Le premier atelier fonctionne dans la démo et en classe sur activation par la régie. Il reste à valider les ressources juridiques, le rendu des peines et les essais sur matériel réel.
 
-Pour le premier essai, construire et valider le juge complet avant de révéler les faits. Recueillir la qualification initiale avant tout accès au corpus. Réexaminer cet ordre après usage. La [fiche professeur](Exploitation-en-seance.md) distingue ce parcours cible des cinq segments actuellement disponibles.
+Pour le premier essai, construire et valider le profil du juge avant de révéler les faits. Recueillir la qualification initiale avant tout accès au corpus. Une fois le corpus constitué, rédiger, tester et réviser le Skill avant le verdict. Réexaminer cet ordre après usage. La [fiche professeur](Exploitation-en-seance.md) distingue ce parcours cible des cinq segments actuellement disponibles.
 
 Distinguer prison ferme, sursis et aménagement dans le format et le rendu. Montrer les limites de chaque peine proposée. Permettre de justifier le choix des textes, conserver leurs versions et distinguer une bibliothèque de groupe du corpus commun. Vérifier les motifs et les citations avec le professeur.
 
