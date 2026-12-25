@@ -4,6 +4,12 @@
 
 Suivre [AGENTS.md](../AGENTS.md). Utiliser Git en ligne de commande, hors dossier synchronisé. Vérifier `git status -sb`, `git branch -vv`, `git remote -v` et `git worktree list`, puis `git fetch origin`. Si la branche du chantier suit la bonne branche distante et si le répertoire est propre, exécuter `git pull --ff-only`. Si le suivi manque, examiner les commits locaux avant toute intégration. Préserver `reference/v0.1`, l’archive et le travail en cours. Aucun push sans validation de l’utilisateur.
 
+## Scellés documentaires · à développer
+
+Décision provisoire du 25 décembre 2026. Voir les [conditions de passage](decision-de-structure.md). Dans la version actuelle, les références figurent dans le HTML et la synthèse accompagne les pièces A, y compris dans la réponse de démonstration. Les scellés des décisions existent déjà. La restriction d’accès aux textes avant qualification reste à construire.
+
+Pour la classe, conserver côté serveur le mode choisi par transition et les validations par cabinet. Vérifier les droits avant toute lecture ou ouverture. Une demande en attente ne vaut pas visa. Tester deux cabinets à des étapes différentes, les accès directs, la projection, le redémarrage et la conservation de la qualification initiale. La démo autonome pourra simuler cette séquence sans garantir la confidentialité des données embarquées.
+
 ## Où intervenir
 
 | Fichier | Fonction |

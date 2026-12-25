@@ -32,7 +32,19 @@ Les trois vues actuelles sont Assemblée, Critère et Binôme. Les idées de gre
 
 ## Déverrouillage du corpus · principe retenu, à développer
 
-Dans l’atelier, chaque cabinet commence avec les pièces seules. Le corpus de l’affaire et les pistes qui révèlent sa qualification restent fermés jusqu’à validation d’une première hypothèse motivée. Conserver cette formulation avant toute révélation pour la comparer à la révision. Le mode de validation reste à arbitrer. Une hypothèse contestable peut être recevable si elle est argumentée.
+Dans l’atelier, chaque cabinet commence avec les pièces seules. Le corpus de l’affaire et les pistes qui révèlent sa qualification restent fermés jusqu’à validation d’une première hypothèse motivée. Conserver cette formulation avant toute révélation pour la comparer à la révision. Une hypothèse contestable peut être recevable si elle est argumentée.
+
+**Arbitrage provisoire du 25 décembre 2026.** Le professeur choisit pour chaque transition préparatoire si le cabinet valide seul ou attend un visa en régie. L’autorisation concerne le cabinet demandeur. La projection collective indique la progression sans dévoiler les choix. Une ouverture sobre des scellés peut matérialiser la transition.
+
+| Dossier accessible | Condition de passage |
+| --- | --- |
+| Instruction, pièces seules | Déposer une qualification motivée avant toute référence |
+| Corpus législatif | Justifier les textes retenus et confirmer ou réviser la qualification |
+| Bibliothèque complémentaire | Constituer le corpus avec les aides au choix. La recherche libre reste facultative |
+| Construction du juge | Préparer le profil, rédiger les consignes et les éprouver |
+| Audience | Ouverture collective réservée au professeur |
+
+Ces moments décrivent la progression cible. Les cinq segments actuels de l’atelier vont de l’inscription à l’essai. Leur présentation future reste à préciser.
 
 En classe, vérifier l’autorisation sur le serveur à chaque lecture et à chaque transition. Séparer les références du HTML partagé, filtrer les réponses du cabinet et de la projection, traiter aussi l’accès de démonstration. La démo autonome peut illustrer le parcours, mais son fichier contient déjà les données. Ne pas la distribuer avant la levée des restrictions.
 

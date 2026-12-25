@@ -35,3 +35,5 @@ Le code protège les valeurs enregistrées. Une phrase peut pourtant en contredi
 **Question d’entretien avec l’enseignant** — À quel moment as-tu reconnu qu’une question apparemment utile faisait refaire aux élèves un choix déjà effectué ? Garder la réponse ouverte jusqu’à l’entretien.
 
 **Traces** — [Épisode 03](03-syllogisme.md), versions `afb153c` et `5e08df5`, [amorces et validation](../scripts/atelier.mjs), [essais du profil](../test/atelier.test.mjs). Les trois options initiales relèvent de la discussion. Seules les versions réalisées sont à présenter comme des écrans de VERDICT.
+
+**Suite du 25 décembre 2026** — [IA–Prof · Qui lève les scellés ?](08-ia-prof-scelles.md) retrace la validation provisoire du déverrouillage configurable.

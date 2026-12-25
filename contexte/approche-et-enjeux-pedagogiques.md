@@ -2,7 +2,15 @@
 
 **Une machine peut-elle rendre une justice plus impartiale ?** En terminale DGEMC, partir de cette promesse et laisser les élèves en juger. L’objectif est de relier une pièce, une interprétation, une règle et une décision. Une conclusion incertaine est recevable.
 
-## Parcours d’un cabinet
+## Progression retenue à titre provisoire le 25 décembre 2026
+
+Après inscription, demander au cabinet de qualifier les faits à partir des seules pièces et de justifier son hypothèse. Enregistrer cette première formulation. Déverrouiller ensuite plusieurs textes candidats. Faire relier chaque condition à une pièce et justifier une éventuelle révision. Une hypothèse défendable peut ouvrir les scellés même si elle sera abandonnée ensuite.
+
+Après le choix motivé des textes, ouvrir la jurisprudence et la doctrine avec les aides différenciées. Préserver la possibilité de terminer sans recherche libre. Puis construire le juge. Le professeur peut laisser les cabinets avancer seuls ou demander un visa à certaines étapes. Il garde la main sur l’audience.
+
+Question de débriefing proposée — « Quelle condition découverte dans un texte vous a fait relire une pièce autrement ? »
+
+## Parcours actuel d’un cabinet
 
 1. **Inscription.** Choisir un nom fictif et un portrait. Le tribunal se constitue devant la classe. Faire tourner les rôles de recherche, critique des biais, rapport et validation.
 2. **Bibliothèque.** Le tri oral facultatif du concours photo distingue pièce, règle fictive et conseil de méthode. Recherche libre après le socle commun, avec pistes vers jurisprudence et doctrine, deux aides expliquées et un carnet facultatif. Seules les fiches de méthode sont sélectionnables pour envoi au juge. Avant de définir la philosophie du juge, formuler une question et choisir deux compléments aux quatre fiches communes. Chercher ce qui pourrait contredire la première intuition.

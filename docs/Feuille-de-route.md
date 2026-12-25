@@ -22,6 +22,8 @@ Critère de sortie — deux postes et une projection effectuent les deux phases 
 
 ## v0.3 · Rendre la comparaison juridiquement lisible
 
+**Orientation provisoire validée le 25 décembre 2026, à développer.** Prévoir les [dossiers sous scellés](../contexte/decision-de-structure.md) avec ouverture configurable par étape et audience pilotée par le professeur. Critère de recette proposé — un cabinet peut confronter sa qualification aux textes tandis qu’un second travaille encore sur les pièces seules, sans accès anticipé par la projection ou le réseau.
+
 Le premier atelier fonctionne dans la démo et en classe sur activation par la régie. Il reste à valider les ressources juridiques, le rendu des peines et les essais sur matériel réel.
 
 Voir la [fiche d’exploitation en séance](Exploitation-en-seance.md) pour les cinq segments, la bibliothèque avant le profil, les treize points à expérimenter et la vérification des citations.

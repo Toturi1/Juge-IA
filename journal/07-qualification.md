@@ -27,3 +27,5 @@ Exemple de relance proposé pour une répétition sur les sacs du quai. Si un te
 Le professeur précise que l’ordre doit être garanti par VERDICT. Dans la version `2034cd5`, les références figurent dans le HTML commun et la synthèse juridique accompagne les pièces A, y compris par la voie de démonstration. Cacher un bouton laisserait donc le corrigé partiel à portée de main.
 
 Une tension à filmer avec deux cabinets fictifs. Si le premier termine tôt, doit-il attendre la relecture du professeur ? Si le professeur ouvre le corpus pour tous, que devient la recherche du second ? La solution proposée est une validation par cabinet, avec un choix à faire entre engagement du groupe, visa du professeur ou mode configurable. L’ouverture atteste qu’une hypothèse a été formulée. Elle ne certifie pas que cette hypothèse est juste.
+
+**Suite du 25 décembre 2026** — [IA–Prof · Qui lève les scellés ?](08-ia-prof-scelles.md) retrace la validation provisoire du déverrouillage configurable.
