@@ -9,3 +9,9 @@ L’ordre précédent plaçait les sources avant les préférences pour limiter 
 Une difficulté tient aux 13 points. Sans exemple, deux cabinets peuvent entendre des choses différentes par « donner 5 aux témoignages ». Examiner chaque hésitation et croire systématiquement un témoin sont deux opérations différentes. Le cas fictif du parapluie pourrait aider à expliciter cette distinction avant le vote. Pour la qualification, demander ensuite quel fait fragilise l’hypothèse du groupe.
 
 Reste à distinguer les consignes générales du juge et les documents propres au dossier. La version actuelle assemble les deux dans le Skill exporté. Changer l’ordre demanderait de revoir cette dépendance. Aucune modification du parcours n’est décidée à ce stade.
+
+## Suite du 25 décembre 2026 · Créer son personnage avant l’aventure
+
+Le professeur tranche pour le premier essai. Son argument décisif tient à la manière dont les élèves se représentent leur activité. Dans un jeu de rôle, le groupe crée son personnage avant de commencer l’aventure. De même, il lui paraît plus naturel de terminer le juge en une fois, de s’accorder sur sa création puis de découvrir ensemble ce qui lui sera soumis.
+
+Le premier seuil collectif réunit donc identité, caractéristiques et consignes éprouvées sur un cas indépendant. Le groupe passe ensuite aux faits, à la qualification puis au corpus. À la différence du débat initial sur les biais, cette décision repose sur la lisibilité du parcours. Le professeur se réserve de la réviser à l’usage. La prochaine répétition permettra notamment d’observer si les groupes savent justifier leurs points avant de connaître l’affaire. L’application suit encore l’ordre antérieur.

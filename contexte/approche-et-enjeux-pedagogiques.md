@@ -4,9 +4,9 @@
 
 ## Progression retenue à titre provisoire le 25 décembre 2026
 
-Après inscription, demander au cabinet de qualifier les faits à partir des seules pièces et de justifier son hypothèse. Enregistrer cette première formulation. Déverrouiller ensuite plusieurs textes candidats. Faire relier chaque condition à une pièce et justifier une éventuelle révision. Une hypothèse défendable peut ouvrir les scellés même si elle sera abandonnée ensuite.
-
-Après le choix motivé des textes, ouvrir la jurisprudence et la doctrine avec les aides différenciées. Préserver la possibilité de terminer sans recherche libre. Puis construire le juge. Le professeur peut laisser les cabinets avancer seuls ou demander un visa à certaines étapes. Il garde la main sur l’audience.
+1. **Créer le juge avant l’aventure.** Choisir son nom, son portrait, répartir les 13 points et définir son orientation. Rédiger les consignes générales, les essayer sur le cas indépendant du parapluie et les réviser. Le cabinet valide le juge dans son ensemble avant de découvrir l’affaire principale.
+2. **Instruire.** Demander au cabinet de qualifier les faits à partir des seules pièces et de justifier son hypothèse. Enregistrer cette première formulation.
+3. **Constituer le corpus.** Déverrouiller ensuite plusieurs textes candidats. Faire relier chaque condition à une pièce et justifier une éventuelle révision. Une hypothèse défendable peut ouvrir les scellés même si elle sera abandonnée ensuite. Après le choix motivé des textes, ouvrir la jurisprudence et la doctrine avec les aides différenciées. Préserver la possibilité de terminer sans recherche libre. Le professeur peut laisser les cabinets avancer seuls ou demander un visa à certaines étapes. Il garde la main sur l’audience.
 
 Question de débriefing proposée — « Quelle condition découverte dans un texte vous a fait relire une pièce autrement ? »
 
@@ -38,4 +38,4 @@ Consulter la [fiche professeur et ses neuf pistes « À creuser »](../docs/Expl
 
 Le secrétaire porte à l’écran une proposition discutée ensemble. La validation collégiale facultative permet à chacun d’exprimer son accord, ses réserves ou son opposition. La majorité permet d’avancer. Une indication discrète dans la régie aide le professeur à choisir où relancer le dialogue. Éviter les interruptions systématiques et préserver le désaccord hors de la projection.
 
-Pour un premier essai, Codex propose trois moments à évaluer, la qualification, le profil du juge et les consignes finales. Observer le temps d’attente et la place effectivement laissée à une objection. Préserver la discussion orale sur poste partagé. Un collègue peut choisir le même mode de participation avec tous les appuis documentaires ou en recherche entièrement libre.
+Le premier seuil collectif porte sur le juge complet. Vient ensuite la qualification initiale. Sur poste partagé, le secrétaire confirme la décision du groupe. Observer le temps d’attente et la place effectivement laissée à une objection. Préserver la discussion orale sur poste partagé. Un collègue peut choisir le même mode de participation avec tous les appuis documentaires ou en recherche entièrement libre.
