@@ -21,3 +21,9 @@ Projeter la phrase sur le sac, puis afficher le titre de l’article. Demander a
 Codex avait conclu trop vite que donner les références court-circuitait la qualification. Le professeur précise que leur intérêt dépend du moment où elles deviennent accessibles. Chaque cabinet formule d’abord sa qualification provisoire à partir des pièces. Il accède ensuite à plusieurs textes candidats et explique lequel ou lesquels correspondent aux circonstances relevées. La recherche autonome sur Légifrance avant cette sélection n’est donc pas une obligation.
 
 Exemple de relance proposé pour une répétition sur les sacs du quai. Si un texte évoque des violences, quelle pièce permettrait de retenir cette circonstance ? Distinguer « aucune pièce ne l’établit » et « il est certain que cela n’a pas eu lieu ». Conserver la première formulation pour pouvoir discuter une éventuelle révision. Cette progression reste à intégrer dans l’interface.
+
+## Du scénario de séance à la mécanique de l’application
+
+Le professeur précise que l’ordre doit être garanti par VERDICT. Dans la version `2034cd5`, les références figurent dans le HTML commun et la synthèse juridique accompagne les pièces A, y compris par la voie de démonstration. Cacher un bouton laisserait donc le corrigé partiel à portée de main.
+
+Une tension à filmer avec deux cabinets fictifs. Si le premier termine tôt, doit-il attendre la relecture du professeur ? Si le professeur ouvre le corpus pour tous, que devient la recherche du second ? La solution proposée est une validation par cabinet, avec un choix à faire entre engagement du groupe, visa du professeur ou mode configurable. L’ouverture atteste qu’une hypothèse a été formulée. Elle ne certifie pas que cette hypothèse est juste.

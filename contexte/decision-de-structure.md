@@ -29,3 +29,11 @@ Pour rendre une décision, le serveur appelle le modèle de conversation de Mist
 Conserver [la charte](../docs/Charte-graphique.md) et le visuel maître `statue.png`. Sur la couverture, réserver la gauche au titre et garder visage, main et balance à droite. Pendant l’audience, privilégier le texte ivoire sur fond pétrole et les accents orange. Préserver Georgia, les repères monospace et les icônes légendées. Tester au vidéoprojecteur et sur mobile. Animations sobres, réduction des mouvements respectée, aucun son automatique.
 
 Les trois vues actuelles sont Assemblée, Critère et Binôme. Les idées de greffier vocal, de révélations successives et d’interface Laboratoire restent des pistes.
+
+## Déverrouillage du corpus · principe retenu, à développer
+
+Dans l’atelier, chaque cabinet commence avec les pièces seules. Le corpus de l’affaire et les pistes qui révèlent sa qualification restent fermés jusqu’à validation d’une première hypothèse motivée. Conserver cette formulation avant toute révélation pour la comparer à la révision. Le mode de validation reste à arbitrer. Une hypothèse contestable peut être recevable si elle est argumentée.
+
+En classe, vérifier l’autorisation sur le serveur à chaque lecture et à chaque transition. Séparer les références du HTML partagé, filtrer les réponses du cabinet et de la projection, traiter aussi l’accès de démonstration. La démo autonome peut illustrer le parcours, mais son fichier contient déjà les données. Ne pas la distribuer avant la levée des restrictions.
+
+Essai de recette proposé avec deux cabinets. Avant validation, vérifier l’absence des textes et indices dans les ressources et réponses accessibles, y compris après rechargement. Ouvrir pour un cabinet, vérifier que l’autre reste bloqué et que la projection ne révèle rien. Vérifier la conservation du premier dépôt après redémarrage et révision.
