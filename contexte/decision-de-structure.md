@@ -49,3 +49,13 @@ Ces moments décrivent la progression cible. Les cinq segments actuels de l’at
 En classe, vérifier l’autorisation sur le serveur à chaque lecture et à chaque transition. Séparer les références du HTML partagé, filtrer les réponses du cabinet et de la projection, traiter aussi l’accès de démonstration. La démo autonome peut illustrer le parcours, mais son fichier contient déjà les données. Ne pas la distribuer avant la levée des restrictions.
 
 Essai de recette proposé avec deux cabinets. Avant validation, vérifier l’absence des textes et indices dans les ressources et réponses accessibles, y compris après rechargement. Ouvrir pour un cabinet, vérifier que l’autre reste bloqué et que la projection ne révèle rien. Vérifier la conservation du premier dépôt après redémarrage et révision.
+
+## Réglages de séance · principe acté le 25 décembre 2026, à développer
+
+La régie doit proposer le parcours de terminale DGEMC du professeur par défaut. Chaque choix pédagogique doit être examiné sous l’angle de son adaptation à une autre classe. Distinguer trois décisions indépendantes.
+
+- **Participation.** Sur un poste partagé, le secrétaire valide la décision collective. En mode collégial, chacun se prononce depuis son ordinateur sur une même proposition à quelques étapes clés. Aucun téléphone requis.
+- **Accompagnement.** Permettre de retirer les textes présélectionnés, les pistes et les aides jusqu’à la recherche entièrement libre. Le socle présenté aux élèves dans le parcours DGEMC ne doit pas révéler les réponses dans un parcours libre.
+- **Autorisation de passer.** Un vote répond à la question « Que décide le cabinet ? ». Un visa répond à la question « Le professeur autorise-t-il la suite ? ». Le signalement d’un désaccord en régie ne déclenche pas à lui seul une demande de visa.
+
+Le détail des cases cochées par défaut, la gestion des absences et des égalités restent à préciser. Les protections des accès, des données et des scellés demeurent indépendantes des choix pédagogiques.

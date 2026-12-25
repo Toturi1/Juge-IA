@@ -33,3 +33,9 @@ Une question observable par cabinet, 5 à 10 minutes, trois indicateurs au maxim
 - Une réponse différente après modification ne prouve pas la causalité. Les réponses peuvent varier à consignes identiques.
 
 Consulter la [fiche professeur et ses neuf pistes « À creuser »](../docs/Exploitation-en-seance.md) et les [quatre enquêtes avec corrigé](../docs/Mesurer-en-classe.md). Le transfert vers Vibe exerce un geste technique. Comparer une consigne dans ChatGPT ou Claude est un prolongement indépendant et facultatif.
+
+## Délibérer en groupe · orientation retenue, à développer
+
+Le secrétaire porte à l’écran une proposition discutée ensemble. La validation collégiale facultative permet à chacun d’exprimer son accord, ses réserves ou son opposition. La majorité permet d’avancer. Une indication discrète dans la régie aide le professeur à choisir où relancer le dialogue. Éviter les interruptions systématiques et préserver le désaccord hors de la projection.
+
+Pour un premier essai, Codex propose trois moments à évaluer, la qualification, le profil du juge et les consignes finales. Observer le temps d’attente et la place effectivement laissée à une objection. Préserver la discussion orale sur poste partagé. Un collègue peut choisir le même mode de participation avec tous les appuis documentaires ou en recherche entièrement libre.

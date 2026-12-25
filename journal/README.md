@@ -17,6 +17,7 @@ Ce journal conserve le cheminement intellectuel et technique de l’ensemble du 
 | 25 décembre 2026 | [07 · Le titre du texte donne-t-il déjà la réponse ?](07-qualification.md) |
 | 25 décembre 2026 | [08 · IA–Prof · Qui lève les scellés ?](08-ia-prof-scelles.md) |
 | 25 décembre 2026 | [09 · Pourquoi tenir ce journal ?](09-finalite-du-journal.md) |
+| 25 décembre 2026 | [10 · Comment le nombre d’ordinateurs a changé notre façon de concevoir VERDICT](10-du-vote-aux-parametres.md) |
 
 ## Lire les traces
 

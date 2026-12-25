@@ -50,3 +50,9 @@ Si Chromium bloque les fichiers locaux, ajouter `--memoire` au dernier script. C
 Lire le [guide serveur](../LISEZ-MOI.md) pour le démarrage, le lien privé, les sauvegardes et la restauration. `node server.mjs` fonctionne sans clé pour la préparation. Le lien s’obtient dans un terminal privé avec `node server.mjs --lien` en reprenant la même configuration. Ne jamais le recopier dans le contexte.
 
 Clé Mistral exclusivement côté serveur. Garder secrets, bases, exports et données de classe hors de Git. L’envoi explicite au modèle peut être facturé. Le plafond de tentatives inclut les erreurs et ne plafonne pas la facture. Tenir compte du volume d’entrée et de sortie. Revue de sécurité avant publication initiale ou déploiement.
+
+## Paramétrage à prévoir · aucune implémentation à ce stade
+
+Vérifier chaque option dans le formulaire, les règles serveur et les conditions de progression. Aujourd’hui, l’étape 2 impose deux fiches dans index.html et scripts/atelier.mjs. Masquer les cases seules bloquerait le parcours libre. Vérifier également le contenu effectivement transmis au modèle et exporté. Avec le vote désactivé, aucune identité individuelle ni attente de votes ne doit être requise.
+
+Pour le vote, étudier une participation temporaire distincte par membre et une seule voix par version de la proposition. Le lien actuel du cabinet est partagé. Il ne garantit pas à lui seul la distinction des votants. Tester les modifications du texte pendant le scrutin, les connexions perdues et la confidentialité des avis.

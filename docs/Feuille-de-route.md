@@ -40,6 +40,8 @@ Critère de sortie — la classe peut reprendre après une interruption et le pr
 
 ## v1.0 · Transmettre à un autre enseignant
 
+**À prévoir dès la conception des étapes.** Conserver les réglages DGEMC du professeur par défaut. Vérifier que le parcours reste réalisable sur un seul ordinateur sans vote individuel et que la recherche libre fonctionne sans aucune aide imposée. Tester aussi les combinaisons inverses. Voir les [choix de structure](../contexte/decision-de-structure.md).
+
 Préparer portraits et pièces illustrées cohérentes, guide d’animation, exemple exporté sans données de classe et dossier modifiable. Faire rejouer l’audience par un collègue et documenter les obstacles. Clarifier droits et licence avant diffusion élargie.
 
 ## Ensuite · Laboratoire expérimental
