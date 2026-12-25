@@ -8,11 +8,13 @@ Après un arbitrage ou une évolution significative, actualiser la fiche concern
 
 Lire README.md, LISEZ-MOI.md et les documents de docs/. Vérifier git status et respecter les modifications locales. Lire le code réel pour trancher toute ambiguïté entre une intention et une fonction livrée. Communiquer en français.
 
-## Tenir le journal de conception
+## Tenir le journal IA–Prof
 
-À la reprise, consulter le [sommaire du journal](journal/README.md) et la dernière entrée. Au fil des échanges significatifs, y compris une discussion pédagogique sans changement de code, compléter l’épisode en cours ou créer une entrée datée à partir du [modèle](journal/modele.md). Actualiser le sommaire avant de clore la tâche. Regrouper les échanges sur une même question et conserver les arbitrages antérieurs en cas de revirement.
+Le [journal IA–Prof](journal/README.md) retrace dans la durée la construction de VERDICT par le dialogue. Son ensemble servira ultérieurement à concevoir des vidéos explicatives et des articles pour les collègues. Le découpage éditorial viendra dans un second temps, sur demande et hors du journal. Ne pas sélectionner les échanges selon leur potentiel vidéo, ni intégrer de scénario, de minutage ou de suggestion de tournage dans les entrées.
 
-Restituer les propositions et objections de chacun, les difficultés, les essais infructueux, les décisions et leurs limites. Quand le dialogue enseignant–IA infléchit la conception, documenter ce qui a changé, qui en a pris l’initiative et ce qui reste à éprouver en classe. Prévoir un angle pour les collègues et une scène à filmer. Distinguer hypothèse, simulation et observation en classe. Citer les fichiers ou commits disponibles. Signaler les reconstitutions et les lacunes. Paraphraser les échanges sans copier de conversation brute, de données identifiantes, de secrets ni de travaux d’élèves.
+À la reprise, lire le sommaire et la dernière entrée. Au fil de chaque séance, restituer l’ensemble des échanges sur le projet dans leur ordre, y compris les questions sans décision, les accords, les hésitations, les incompréhensions, les pistes abandonnées et les difficultés techniques. Compléter l’entrée en cours ou en ouvrir une nouvelle avec le [modèle](journal/modele.md). Actualiser le sommaire avant de clore la tâche, même si seul le raisonnement a évolué.
+
+Attribuer les propositions, objections et corrections à leurs auteurs. Expliquer ce qui a fait évoluer une position, ce qui a été tenté, observé ou décidé et ce qui demeure ouvert. Relier les reprises d’un sujet sans effacer les versions antérieures. Distinguer échange attesté, reconstitution, hypothèse, simulation et observation en classe. Signaler les lacunes. Citer les traces utiles. Paraphraser fidèlement sans conversation brute, donnée identifiante, secret ni travail d’élève.
 
 Versionner ces notes avec le travail correspondant ou dans un commit documentaire si le journal seul évolue. Respecter toute demande de lecture seule. Aucun push ni diffusion externe sans validation explicite.
 

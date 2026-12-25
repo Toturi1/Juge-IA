@@ -14,11 +14,7 @@ Le journal proposait de faire classer trois extraits à un collègue. Codex a pr
 
 Un concours photo fictif fournit une règle de délai, un reçu et un conseil de lecture. La règle donne une condition à vérifier. Le reçu fournit une indication pour l’appliquer. Le conseil aide à distinguer deux horaires. Le détour par un autre cas évite de dévoiler des pièces de l’audience. Il faudra vérifier que les élèves font ensuite le rapprochement avec la majeure et la mineure.
 
-## Une scène pour les collègues
-
-Montrer le reçu de 18 h 02 et le règlement qui exige une réception avant 18 h. Faire voter sur le respect du délai. Masquer ensuite le reçu et ne donner qu’un envoi à 17 h 58. Qui maintient sa réponse ? Demander quelle information a disparu.
-
-Revenir à VERDICT et décocher « Témoignage ». Demander ce que le juge ne recevra plus. La réponse attendue est le conseil de lecture. La pièce A3 reste commune.
+Le test serveur apporte une réponse précise à la question initiale. Lorsque le cabinet choisit les fiches Image et Chronologie, la fiche Témoignage reste absente de la requête, mais la pièce A3 y figure toujours. Cette vérification porte sur la requête simulée.
 
 **À observer** — Un collègue peut-il expliquer le rôle de la fiche sans employer le mot « source » ? S’il hésite, relever la formulation qui pose problème. La démonstration vérifie le fonctionnement des volets, sans mesurer la compréhension.
 

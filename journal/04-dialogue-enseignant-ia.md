@@ -26,14 +26,6 @@ Les cabinets ont déjà réparti 13 points. En leur demandant ensuite de formule
 
 Le code protège les valeurs enregistrées. Une phrase peut pourtant en contredire le sens sans contenir un seul chiffre. La relecture en binôme prend ici une fonction précise. Elle sert à chercher ce conflit avant l’envoi au modèle. Aucun essai avec une IA réelle ne permet encore de conclure qu’elle suivra le profil.
 
-## Pour un article ou une vidéo entre collègues
-
-**Ouverture proposée** — Afficher les trois options de départ et inviter les collègues à voter. Après quelques secondes, afficher une quatrième ligne, « Et si chaque groupe choisissait son aide à chaque étape ? ». Présenter cette ligne comme une reformulation pour la vidéo.
-
-**Démonstration** — Ouvrir la démo fictive, déplier uniquement l’aide de la mineure puis montrer la [fiche élève](../docs/Fiche-eleve-Skill.html). Revenir au profil et faire l’expérience du témoin. Pour finir, demander quelle notion déjà travaillée dans une autre discipline une IA pourrait oublier en préparant une activité.
-
-**Question d’entretien avec l’enseignant** — À quel moment as-tu reconnu qu’une question apparemment utile faisait refaire aux élèves un choix déjà effectué ? Garder la réponse ouverte jusqu’à l’entretien.
-
-**Traces** — [Épisode 03](03-syllogisme.md), versions `afb153c` et `5e08df5`, [amorces et validation](../scripts/atelier.mjs), [essais du profil](../test/atelier.test.mjs). Les trois options initiales relèvent de la discussion. Seules les versions réalisées sont à présenter comme des écrans de VERDICT.
+**Traces** — [Entrée 03](03-syllogisme.md), versions `afb153c` et `5e08df5`, [amorces et validation](../scripts/atelier.mjs), [essais du profil](../test/atelier.test.mjs). Les trois options initiales relèvent de la discussion. Seules les versions réalisées sont à présenter comme des écrans de VERDICT.
 
 **Suite du 25 décembre 2026** — [IA–Prof · Qui lève les scellés ?](08-ia-prof-scelles.md) retrace la validation provisoire du déverrouillage configurable.

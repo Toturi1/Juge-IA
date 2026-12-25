@@ -31,15 +31,8 @@ Le cas d’entraînement demandait si une personne filmée avec un parapluie ava
 
 Le serveur conserve les points même si une requête de rédaction tente de les remplacer. Il repère certaines formulations chiffrées. Une phrase comme « Crois toujours le témoin » peut encore passer. Le binôme doit donc relire ses consignes. Le modèle reçoit aussi l’instruction de respecter le profil. Les essais avec un fournisseur simulé vérifient ce qui est envoyé, sans démontrer comment un modèle réel tranchera.
 
-## Pour une vidéo de trois minutes
-
-| Temps indicatif | À montrer | Question ou commentaire proposé |
-| --- | --- | --- |
-| 0:00–0:30 | Ancien test et deux validations consécutives | Peut-on réussir un exercice de rédaction sans écrire ? |
-| 0:30–1:10 | Profil et consigne « Crois toujours le témoin » | Qui fixe maintenant la priorité, le profil ou la phrase ? |
-| 1:10–2:05 | Trois blocs vierges, ouverture de la seule aide sur la mineure | Qu’apporte l’amorce au groupe ? Que lui reste-t-il à décider ? |
-| 2:05–3:00 | Cas du parapluie, puis comparaison V1 et V2 | Où la consigne oblige-t-elle à distinguer entendre et comprendre ? |
+Lors de la vérification, le chargement de la démo hors ligne a dépassé le délai du test lancé en parallèle des simulations. Relancé séparément, le parcours a abouti sur les deux formats. La cause du dépassement reste indéterminée.
 
 **À recueillir lors d’une répétition** — Quel bloc nécessite une aide ? Le binôme peut-il expliquer ce qu’il a changé entre V1 et V2 ? Noter uniquement des constats anonymes et agrégés.
 
-**Pour retrouver les images** — [Fiche élève](../docs/Fiche-eleve-Skill.html), [blocs et règle fictive](../scripts/atelier.mjs). Pour retrouver les deux clics sans changer de version de travail, lancer `git show afb153c:scripts/verifier-hors-ligne.mjs` et chercher les deux lignes consécutives `await valider()`.
+**Traces** — [Fiche élève](../docs/Fiche-eleve-Skill.html), [blocs et règle fictive](../scripts/atelier.mjs). Pour retrouver les deux clics sans changer de version de travail, lancer `git show afb153c:scripts/verifier-hors-ligne.mjs` et chercher les deux lignes consécutives `await valider()`.

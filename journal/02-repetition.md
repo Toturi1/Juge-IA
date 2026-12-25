@@ -18,12 +18,8 @@ La correction distingue deux intentions. Relire puis revenir au brouillon conser
 
 Le test rejoue ce détour en modifiant provisoirement la sélection, revient à la méthode et vérifie le texte et les points retrouvés. Les parcours ordinateur et mobile ont réussi. Le brouillon reste en mémoire dans l’onglet. Recharger la page peut encore l’effacer.
 
-Le navigateur de test bloquait l’ouverture directe du fichier local. La démo a donc été chargée en mémoire, réseau coupé. Cela vérifie son autonomie après chargement. Il reste à essayer le double-clic sur le poste de présentation et la projection depuis deux appareils physiques.
-
-## Pour un tutoriel
-
-**Plan de tournage** — Dans la démo, sélectionner deux fiches, en cocher une troisième puis corriger. À l’étape suivante, écrire « Nous voulons vérifier le récit parce que… ». Revenir à la bibliothèque, décocher une case, reprendre le brouillon. Faire un arrêt sur la phrase intacte.
+Au premier lancement, Playwright cherchait une version de Chromium absente de la machine. Codex a indiqué le chemin du navigateur déjà installé. Un second obstacle est alors apparu. Le navigateur de test bloquait l’ouverture directe du fichier local. La démo a donc été chargée en mémoire, réseau coupé. Cela vérifie son autonomie après chargement. Il reste à essayer le double-clic sur le poste de présentation et la projection depuis deux appareils physiques.
 
 **Question à poser en classe** — Au moment de revenir en arrière, quel bouton le groupe choisirait-il spontanément ? Observer le premier geste avant de lui donner la réponse.
 
-**Traces** — [Test hors ligne](../scripts/verifier-hors-ligne.mjs) et [guide de répétition](../LISEZ-MOI.md). Pour filmer, utiliser uniquement la démo fictive et laisser les accès privés hors champ.
+**Traces** — [Test hors ligne](../scripts/verifier-hors-ligne.mjs) et [guide de répétition](../LISEZ-MOI.md).

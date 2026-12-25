@@ -25,7 +25,7 @@ Le générateur et les contrôles de la démo sont disponibles ci-dessous. Ils f
 ### Ressources
 
 
-- [Journal de conception pour les collègues](journal/README.md)
+- [Journal IA–Prof · histoire de la conception de VERDICT](journal/README.md)
 - [Instructions Codex](AGENTS.md)
 - [Cahier des charges](docs/Cahier-des-charges.md)
 - [Charte graphique](docs/Charte-graphique.md)

@@ -1,23 +1,19 @@
-# NN · Une question concrète pour les collègues
+# NN · Question ou chantier abordé
 
-Date · Sources disponibles · Versions ou fichiers concernés
+Date, échanges disponibles, éventuelles lacunes et lien vers la discussion précédente.
 
-## Ce qui a déclenché la discussion
+## D’où partions-nous ?
 
-Décrire un geste, une hésitation ou un échec reproductible. Distinguer une difficulté anticipée d’une observation en classe.
+Rappeler la question posée, ce que chacun savait alors et les contraintes de la séance.
 
-## Ce qui a fait évoluer l’idée
+## Comment l’échange a évolué
 
-Résumer les propositions de chacun, les objections, les alternatives et leurs coûts éventuels. Indiquer qui a tranché et ce qui reste ouvert. Préserver les changements d’avis.
+Raconter les interventions successives dans l’ordre. Qui propose quoi et pour quelle raison ? Qu’est-ce que l’autre comprend, précise, accepte ou conteste ? Conserver les hésitations, les erreurs et les pistes abandonnées. Laisser apparaître les accords simples sans inventer de conflit.
 
-## Quand le dialogue avec l’IA a changé le projet
+Intercaler les difficultés techniques là où elles surviennent. Décrire le symptôme, les explications envisagées, les tentatives, leur résultat et leur effet sur la suite du dialogue. Relier les documents, tests ou commits utiles.
 
-Si pertinent, rapprocher la proposition initiale et le choix réalisé. Quelle connaissance de la classe, objection ou découverte technique a modifié la piste ? Distinguer la demande du professeur, les choix de mise en œuvre de Codex et les effets encore à vérifier. Montrer une trace concrète sans inventer de désaccord ni de citation.
+## Où en sommes-nous à la fin de cet échange ?
 
-## Ce que nous avons essayé
+Distinguer les propositions, décisions provisoires, réalisations et observations. Nommer les incertitudes encore ouvertes. En cas de reprise, ajouter une suite datée ou un lien vers la nouvelle entrée.
 
-Décrire l’avant et l’après. Préciser les échecs, les conditions du test, les limites et le prochain indice à chercher. Relier les traces utiles.
-
-## Pour un article ou une vidéo
-
-Proposer une accroche, une scène reproductible avec du matériel fictif et une question transférable à une autre discipline. Distinguer le commentaire proposé d’une citation attestée.
+Ces repères sont adaptables. La continuité du récit prime sur le remplissage des rubriques.
