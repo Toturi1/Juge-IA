@@ -15,3 +15,9 @@ Pour éprouver la présélection, proposer une décision et un commentaire accom
 ## Scène à filmer
 
 Projeter la phrase sur le sac, puis afficher le titre de l’article. Demander aux collègues ce qu’ils auraient cherché avant et après cette révélation. Lors d’une répétition, observer si les groupes peuvent expliquer ce que la lecture du texte a changé dans leur formulation. Aucun résultat de classe à ce stade.
+
+## Précision du professeur · Deux temps obligatoirement distincts
+
+Codex avait conclu trop vite que donner les références court-circuitait la qualification. Le professeur précise que leur intérêt dépend du moment où elles deviennent accessibles. Chaque cabinet formule d’abord sa qualification provisoire à partir des pièces. Il accède ensuite à plusieurs textes candidats et explique lequel ou lesquels correspondent aux circonstances relevées. La recherche autonome sur Légifrance avant cette sélection n’est donc pas une obligation.
+
+Exemple de relance proposé pour une répétition sur les sacs du quai. Si un texte évoque des violences, quelle pièce permettrait de retenir cette circonstance ? Distinguer « aucune pièce ne l’établit » et « il est certain que cela n’a pas eu lieu ». Conserver la première formulation pour pouvoir discuter une éventuelle révision. Cette progression reste à intégrer dans l’interface.
