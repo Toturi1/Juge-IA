@@ -9,6 +9,8 @@
 3. **Constituer le corpus.** Déverrouiller ensuite plusieurs textes candidats. Faire relier chaque condition à une pièce et justifier une éventuelle révision. Une hypothèse défendable peut ouvrir les scellés même si elle sera abandonnée ensuite. Après le choix motivé des textes, ouvrir la jurisprudence et la doctrine avec les aides différenciées. Préserver la possibilité de terminer sans recherche libre. Le professeur peut laisser les cabinets avancer seuls ou demander un visa à certaines étapes. Il garde la main sur l’audience.
 4. **Rédiger la procédure juste avant le verdict.** Une fois le corpus constitué, écrire le Skill en trois blocs, l’essayer sur le cas indépendant du parapluie et le réviser. Vérifier que les consignes respectent les caractéristiques déjà validées et laissent le résultat ouvert.
 
+**Rythme recherché en terminale DGEMC.** Alterner une entrée ludique par le profil, une qualification argumentée exigeante, une sélection documentaire guidée avec de courtes justifications, puis la rédaction approfondie du Skill. Préserver cette alternance quand on ajoute des consignes. La confrontation au droit peut rester difficile. Le temps plus léger repose surtout sur la présélection et les aides, et peut disparaître en recherche libre.
+
 Question de débriefing proposée — « Quelle condition découverte dans un texte vous a fait relire une pièce autrement ? »
 
 ## Parcours actuel d’un cabinet
